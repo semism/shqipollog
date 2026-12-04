@@ -1,0 +1,358 @@
+file	words	tetovo_hits	other_city_hits	detail
+562.txt	221	23	0	{'tetov': 23} | {}
+739.txt	3673	20	2	{'tetov': 20} | {'shkup': 2}
+166.txt	3620	13	0	{'tetov': 12, 'shkendija': 1} | {}
+215.txt	2751	13	0	{'tetov': 12, 'villages': 1} | {}
+570.txt	2398	13	0	{'tetov': 12, 'zhelin': 1} | {}
+133.txt	3733	10	0	{'tetov': 9, 'shkendija': 1} | {}
+673.txt	2032	10	0	{'tetov': 10} | {}
+105.txt	1588	9	0	{'tetov': 9} | {}
+147.txt	473	8	0	{'tetov': 4, 'villages': 4} | {}
+142.txt	97	8	2	{'shkendija': 7, 'sharr': 1} | {'shkup': 2}
+302.txt	1992	8	2	{'tetov': 8} | {'gostivar': 1, 'struga': 1}
+97.txt	1717	7	1	{'tetov': 3, 'sharr': 3, 'villages': 1} | {'shkup': 1}
+30.txt	2357	6	0	{'tetov': 5, 'villages': 1} | {}
+512.txt	1990	6	0	{'tetov': 6} | {}
+21.txt	686	5	0	{'tetov': 5} | {}
+752.txt	1314	5	1	{'tetov': 4, 'bogovin': 1} | {'gostivar': 1}
+231.txt	66	4	0	{'sharr': 4} | {}
+642.txt	1398	4	0	{'tetov': 4} | {}
+741.txt	53	4	0	{'tetov': 4} | {}
+753.txt	713	4	0	{'tetov': 3, 'sharr': 1} | {}
+803.txt	1210	4	0	{'tetov': 2, 'sharr': 1, 'villages': 1} | {}
+94.txt	3535	6	3	{'tetov': 3, 'shkendija': 3} | {'shkup': 1, 'gostivar': 2}
+205.txt	360	5	2	{'tetov': 3, 'shkendija': 1, 'sharr': 1} | {'shkup': 2}
+145.txt	1027	3	0	{'tetov': 3} | {}
+172.txt	881	3	0	{'tetov': 3} | {}
+242.txt	2729	3	0	{'tetov': 3} | {}
+343.txt	691	3	0	{'tetov': 3} | {}
+575.txt	739	3	0	{'tetov': 3} | {}
+635.txt	1099	3	0	{'tetov': 3} | {}
+747.txt	196	3	0	{'tetov': 3} | {}
+794.txt	1612	3	0	{'tetov': 3} | {}
+715.txt	294	4	2	{'tetov': 3, 'shkendija': 1} | {'struga': 2}
+446.txt	1148	3	1	{'tetov': 3} | {'shkup': 1}
+813.txt	1834	3	1	{'tetov': 3} | {'shkup': 1}
+1.txt	269	2	0	{'tetov': 2} | {}
+122.txt	1525	2	0	{'tetov': 2} | {}
+408.txt	1296	2	0	{'tetov': 2} | {}
+435.txt	1162	2	0	{'tetov': 2} | {}
+445.txt	278	2	0	{'tetov': 2} | {}
+473.txt	1822	2	0	{'tetov': 2} | {}
+491.txt	862	2	0	{'tearc': 2} | {}
+504.txt	80	2	0	{'tetov': 2} | {}
+573.txt	891	2	0	{'tetov': 1, 'sharr': 1} | {}
+579.txt	1180	2	0	{'tetov': 2} | {}
+653.txt	141	2	0	{'tetov': 2} | {}
+654.txt	295	2	0	{'tetov': 2} | {}
+658.txt	684	2	0	{'tetov': 2} | {}
+664.txt	203	2	0	{'tetov': 2} | {}
+740.txt	113	2	0	{'tetov': 2} | {}
+746.txt	454	2	0	{'tetov': 2} | {}
+760.txt	351	2	0	{'tetov': 2} | {}
+764.txt	1166	2	0	{'tetov': 1, 'shkendija': 1} | {}
+772.txt	1406	2	0	{'tetov': 2} | {}
+793.txt	160	2	0	{'tetov': 2} | {}
+809.txt	1879	4	3	{'tetov': 4} | {'shkup': 3}
+289.txt	199	3	2	{'tetov': 2, 'sharr': 1} | {'shkup': 1, 'kumanov': 1}
+376.txt	712	3	2	{'tetov': 3} | {'gostivar': 2}
+830.txt	1243	3	2	{'tetov': 3} | {'gostivar': 1, 'struga': 1}
+45.txt	708	2	1	{'tetov': 1, 'sharr': 1} | {'shkup': 1}
+50.txt	1156	2	1	{'villages': 2} | {'struga': 1}
+212.txt	175	2	1	{'tetov': 2} | {'shkup': 1}
+314.txt	427	2	1	{'tetov': 1, 'sharr': 1} | {'kumanov': 1}
+778.txt	82	2	1	{'tetov': 2} | {'struga': 1}
+14.txt	261	1	0	{'villages': 1} | {}
+19.txt	1103	1	0	{'tetov': 1} | {}
+24.txt	190	1	0	{'tetov': 1} | {}
+37.txt	347	1	0	{'shkendija': 1} | {}
+55.txt	438	1	0	{'tetov': 1} | {}
+65.txt	1038	1	0	{'shkendija': 1} | {}
+81.txt	738	1	0	{'tetov': 1} | {}
+91.txt	1182	1	0	{'shkendija': 1} | {}
+96.txt	215	1	0	{'villages': 1} | {}
+108.txt	147	1	0	{'tetov': 1} | {}
+114.txt	1962	1	0	{'tetov': 1} | {}
+121.txt	824	1	0	{'tetov': 1} | {}
+132.txt	1159	1	0	{'tetov': 1} | {}
+162.txt	1322	1	0	{'tetov': 1} | {}
+182.txt	233	1	0	{'tetov': 1} | {}
+193.txt	1072	1	0	{'shkendija': 1} | {}
+204.txt	264	1	0	{'tetov': 1} | {}
+223.txt	145	1	0	{'tetov': 1} | {}
+265.txt	623	1	0	{'tetov': 1} | {}
+268.txt	166	1	0	{'tetov': 1} | {}
+305.txt	1774	1	0	{'tetov': 1} | {}
+326.txt	376	1	0	{'villages': 1} | {}
+330.txt	1092	1	0	{'tetov': 1} | {}
+337.txt	231	1	0	{'tetov': 1} | {}
+349.txt	674	1	0	{'villages': 1} | {}
+365.txt	597	1	0	{'shkendija': 1} | {}
+386.txt	123	1	0	{'tetov': 1} | {}
+389.txt	2039	1	0	{'villages': 1} | {}
+417.txt	337	1	0	{'tetov': 1} | {}
+443.txt	220	1	0	{'tetov': 1} | {}
+444.txt	154	1	0	{'tetov': 1} | {}
+465.txt	133	1	0	{'tetov': 1} | {}
+470.txt	1154	1	0	{'tetov': 1} | {}
+472.txt	97	1	0	{'tetov': 1} | {}
+483.txt	511	1	0	{'tetov': 1} | {}
+496.txt	822	1	0	{'tetov': 1} | {}
+503.txt	500	1	0	{'tetov': 1} | {}
+514.txt	552	1	0	{'tetov': 1} | {}
+529.txt	63	1	0	{'tetov': 1} | {}
+553.txt	1198	1	0	{'tetov': 1} | {}
+558.txt	146	1	0	{'tetov': 1} | {}
+576.txt	1601	1	0	{'villages': 1} | {}
+609.txt	513	1	0	{'tetov': 1} | {}
+633.txt	54	1	0	{'tetov': 1} | {}
+660.txt	706	1	0	{'tetov': 1} | {}
+675.txt	359	1	0	{'tetov': 1} | {}
+686.txt	255	1	0	{'tetov': 1} | {}
+688.txt	339	1	0	{'tetov': 1} | {}
+696.txt	871	1	0	{'tetov': 1} | {}
+709.txt	240	1	0	{'tetov': 1} | {}
+711.txt	57	1	0	{'tetov': 1} | {}
+718.txt	1425	1	0	{'shkendija': 1} | {}
+719.txt	94	1	0	{'sharr': 1} | {}
+759.txt	72	1	0	{'tetov': 1} | {}
+770.txt	630	1	0	{'tetov': 1} | {}
+785.txt	540	1	0	{'tetov': 1} | {}
+795.txt	570	1	0	{'tetov': 1} | {}
+819.txt	365	1	0	{'tetov': 1} | {}
+825.txt	299	1	0	{'villages': 1} | {}
+524.txt	1170	3	3	{'tetov': 3} | {'shkup': 3}
+27.txt	1357	2	2	{'tetov': 2} | {'shkup': 1, 'struga': 1}
+17.txt	407	1	1	{'tetov': 1} | {'shkup': 1}
+72.txt	1716	1	1	{'tetov': 1} | {'shkup': 1}
+136.txt	1311	1	1	{'tetov': 1} | {'shkup': 1}
+165.txt	179	1	1	{'tetov': 1} | {'shkup': 1}
+229.txt	1820	1	1	{'tetov': 1} | {'shkup': 1}
+234.txt	904	1	1	{'tetov': 1} | {'shkup': 1}
+281.txt	601	1	1	{'sharr': 1} | {'gostivar': 1}
+288.txt	84	1	1	{'villages': 1} | {'shkup': 1}
+350.txt	943	1	1	{'tetov': 1} | {'kumanov': 1}
+476.txt	251	1	1	{'tetov': 1} | {'shkup': 1}
+698.txt	2671	1	1	{'shkendija': 1} | {'shkup': 1}
+701.txt	195	1	1	{'tetov': 1} | {'struga': 1}
+723.txt	696	1	1	{'villages': 1} | {'shkup': 1}
+769.txt	455	1	1	{'tetov': 1} | {'shkup': 1}
+822.txt	1123	1	1	{'tetov': 1} | {'shkup': 1}
+832.txt	716	1	1	{'tetov': 1} | {'shkup': 1}
+657.txt	907	2	3	{'tetov': 2} | {'shkup': 3}
+29.txt	139	1	2	{'tetov': 1} | {'shkup': 1, 'kercov': 1}
+101.txt	2516	1	2	{'villages': 1} | {'shkup': 2}
+187.txt	1236	1	2	{'sharr': 1} | {'shkup': 2}
+203.txt	667	1	2	{'tetov': 1} | {'kumanov': 1, 'gostivar': 1}
+264.txt	896	1	2	{'tetov': 1} | {'struga': 2}
+335.txt	962	1	2	{'tetov': 1} | {'shkup': 2}
+387.txt	1509	1	2	{'tetov': 1} | {'shkup': 2}
+790.txt	2623	1	2	{'sharr': 1} | {'shkup': 1, 'kumanov': 1}
+9.txt	42	0	1	{} | {'shkup': 1}
+11.txt	180	0	1	{} | {'shkup': 1}
+12.txt	1803	0	1	{} | {'gostivar': 1}
+15.txt	82	0	1	{} | {'shkup': 1}
+18.txt	791	0	1	{} | {'struga': 1}
+39.txt	133	0	1	{} | {'shkup': 1}
+53.txt	740	0	1	{} | {'shkup': 1}
+54.txt	477	0	1	{} | {'shkup': 1}
+64.txt	1020	0	1	{} | {'shkup': 1}
+68.txt	653	0	1	{} | {'shkup': 1}
+70.txt	1545	0	1	{} | {'shkup': 1}
+73.txt	832	0	1	{} | {'shkup': 1}
+85.txt	349	0	1	{} | {'shkup': 1}
+86.txt	422	0	1	{} | {'shkup': 1}
+98.txt	912	0	1	{} | {'kumanov': 1}
+118.txt	446	0	1	{} | {'kumanov': 1}
+141.txt	979	0	1	{} | {'shkup': 1}
+146.txt	92	0	1	{} | {'shkup': 1}
+149.txt	172	0	1	{} | {'shkup': 1}
+156.txt	110	0	1	{} | {'shkup': 1}
+157.txt	2306	0	1	{} | {'struga': 1}
+158.txt	349	0	1	{} | {'shkup': 1}
+173.txt	1027	0	1	{} | {'shkup': 1}
+175.txt	1254	0	1	{} | {'shkup': 1}
+177.txt	92	0	1	{} | {'shkup': 1}
+179.txt	843	0	1	{} | {'shkup': 1}
+181.txt	622	0	1	{} | {'shkup': 1}
+183.txt	234	0	1	{} | {'shkup': 1}
+188.txt	355	0	1	{} | {'kumanov': 1}
+190.txt	645	0	1	{} | {'shkup': 1}
+207.txt	226	0	1	{} | {'shkup': 1}
+214.txt	247	0	1	{} | {'struga': 1}
+216.txt	44	0	1	{} | {'kumanov': 1}
+224.txt	238	0	1	{} | {'shkup': 1}
+226.txt	277	0	1	{} | {'shkup': 1}
+227.txt	422	0	1	{} | {'shkup': 1}
+236.txt	61	0	1	{} | {'kumanov': 1}
+255.txt	406	0	1	{} | {'kumanov': 1}
+266.txt	273	0	1	{} | {'shkup': 1}
+272.txt	407	0	1	{} | {'shkup': 1}
+300.txt	948	0	1	{} | {'shkup': 1}
+306.txt	589	0	1	{} | {'shkup': 1}
+308.txt	977	0	1	{} | {'kumanov': 1}
+309.txt	202	0	1	{} | {'shkup': 1}
+313.txt	848	0	1	{} | {'shkup': 1}
+319.txt	1918	0	1	{} | {'shkup': 1}
+321.txt	542	0	1	{} | {'kumanov': 1}
+338.txt	481	0	1	{} | {'shkup': 1}
+346.txt	314	0	1	{} | {'kumanov': 1}
+351.txt	109	0	1	{} | {'shkup': 1}
+353.txt	195	0	1	{} | {'gostivar': 1}
+354.txt	1615	0	1	{} | {'shkup': 1}
+360.txt	1682	0	1	{} | {'shkup': 1}
+364.txt	283	0	1	{} | {'shkup': 1}
+368.txt	673	0	1	{} | {'struga': 1}
+375.txt	177	0	1	{} | {'shkup': 1}
+383.txt	73	0	1	{} | {'shkup': 1}
+396.txt	228	0	1	{} | {'gostivar': 1}
+405.txt	968	0	1	{} | {'shkup': 1}
+413.txt	258	0	1	{} | {'struga': 1}
+424.txt	1889	0	1	{} | {'struga': 1}
+437.txt	1181	0	1	{} | {'struga': 1}
+453.txt	351	0	1	{} | {'shkup': 1}
+459.txt	385	0	1	{} | {'shkup': 1}
+462.txt	1171	0	1	{} | {'shkup': 1}
+492.txt	164	0	1	{} | {'struga': 1}
+498.txt	768	0	1	{} | {'shkup': 1}
+502.txt	1311	0	1	{} | {'shkup': 1}
+506.txt	1508	0	1	{} | {'shkup': 1}
+528.txt	2427	0	1	{} | {'shkup': 1}
+538.txt	160	0	1	{} | {'shkup': 1}
+539.txt	598	0	1	{} | {'shkup': 1}
+540.txt	433	0	1	{} | {'shkup': 1}
+543.txt	348	0	1	{} | {'shkup': 1}
+544.txt	751	0	1	{} | {'shkup': 1}
+546.txt	245	0	1	{} | {'shkup': 1}
+563.txt	40	0	1	{} | {'shkup': 1}
+569.txt	922	0	1	{} | {'shkup': 1}
+572.txt	375	0	1	{} | {'shkup': 1}
+585.txt	1083	0	1	{} | {'kumanov': 1}
+586.txt	1513	0	1	{} | {'shkup': 1}
+600.txt	121	0	1	{} | {'shkup': 1}
+608.txt	645	0	1	{} | {'shkup': 1}
+613.txt	856	0	1	{} | {'shkup': 1}
+618.txt	2151	0	1	{} | {'shkup': 1}
+619.txt	1267	0	1	{} | {'kumanov': 1}
+636.txt	844	0	1	{} | {'shkup': 1}
+641.txt	619	0	1	{} | {'shkup': 1}
+646.txt	1784	0	1	{} | {'kumanov': 1}
+647.txt	1003	0	1	{} | {'shkup': 1}
+655.txt	517	0	1	{} | {'shkup': 1}
+656.txt	915	0	1	{} | {'shkup': 1}
+682.txt	116	0	1	{} | {'shkup': 1}
+695.txt	271	0	1	{} | {'struga': 1}
+702.txt	246	0	1	{} | {'shkup': 1}
+706.txt	72	0	1	{} | {'shkup': 1}
+714.txt	106	0	1	{} | {'shkup': 1}
+717.txt	159	0	1	{} | {'kumanov': 1}
+720.txt	556	0	1	{} | {'shkup': 1}
+730.txt	791	0	1	{} | {'shkup': 1}
+737.txt	104	0	1	{} | {'shkup': 1}
+761.txt	2236	0	1	{} | {'shkup': 1}
+762.txt	1613	0	1	{} | {'shkup': 1}
+773.txt	1698	0	1	{} | {'kumanov': 1}
+781.txt	1765	0	1	{} | {'shkup': 1}
+786.txt	171	0	1	{} | {'shkup': 1}
+791.txt	765	0	1	{} | {'shkup': 1}
+792.txt	569	0	1	{} | {'gostivar': 1}
+797.txt	264	0	1	{} | {'kumanov': 1}
+808.txt	919	0	1	{} | {'struga': 1}
+829.txt	380	0	1	{} | {'struga': 1}
+284.txt	3946	2	4	{'tetov': 1, 'villages': 1} | {'shkup': 4}
+278.txt	1879	1	3	{'tetov': 1} | {'shkup': 3}
+415.txt	1027	1	3	{'tetov': 1} | {'shkup': 2, 'struga': 1}
+430.txt	2119	1	3	{'shkendija': 1} | {'shkup': 1, 'kumanov': 2}
+574.txt	1528	1	3	{'villages': 1} | {'struga': 3}
+630.txt	2265	1	3	{'villages': 1} | {'shkup': 3}
+38.txt	1924	0	2	{} | {'shkup': 2}
+62.txt	1199	0	2	{} | {'shkup': 2}
+87.txt	467	0	2	{} | {'shkup': 2}
+88.txt	221	0	2	{} | {'shkup': 2}
+107.txt	545	0	2	{} | {'shkup': 2}
+127.txt	2187	0	2	{} | {'shkup': 1, 'struga': 1}
+144.txt	2350	0	2	{} | {'shkup': 2}
+154.txt	3351	0	2	{} | {'shkup': 2}
+164.txt	1501	0	2	{} | {'shkup': 2}
+168.txt	252	0	2	{} | {'shkup': 2}
+169.txt	664	0	2	{} | {'shkup': 2}
+176.txt	2412	0	2	{} | {'shkup': 2}
+178.txt	604	0	2	{} | {'shkup': 2}
+220.txt	945	0	2	{} | {'shkup': 2}
+243.txt	205	0	2	{} | {'shkup': 2}
+246.txt	71	0	2	{} | {'shkup': 2}
+277.txt	2032	0	2	{} | {'shkup': 2}
+296.txt	853	0	2	{} | {'struga': 2}
+316.txt	1741	0	2	{} | {'shkup': 2}
+317.txt	212	0	2	{} | {'shkup': 2}
+358.txt	548	0	2	{} | {'shkup': 2}
+359.txt	111	0	2	{} | {'shkup': 2}
+439.txt	845	0	2	{} | {'shkup': 2}
+449.txt	509	0	2	{} | {'shkup': 1, 'gostivar': 1}
+471.txt	930	0	2	{} | {'shkup': 2}
+486.txt	143	0	2	{} | {'kercov': 1, 'struga': 1}
+536.txt	339	0	2	{} | {'shkup': 1, 'struga': 1}
+566.txt	944	0	2	{} | {'shkup': 1, 'gostivar': 1}
+577.txt	1646	0	2	{} | {'struga': 2}
+581.txt	1178	0	2	{} | {'shkup': 1, 'kumanov': 1}
+584.txt	1100	0	2	{} | {'shkup': 2}
+592.txt	1917	0	2	{} | {'shkup': 2}
+612.txt	2115	0	2	{} | {'shkup': 2}
+628.txt	893	0	2	{} | {'shkup': 1, 'struga': 1}
+634.txt	195	0	2	{} | {'struga': 2}
+659.txt	2142	0	2	{} | {'shkup': 2}
+681.txt	632	0	2	{} | {'kumanov': 2}
+683.txt	1131	0	2	{} | {'shkup': 1, 'struga': 1}
+725.txt	567	0	2	{} | {'struga': 2}
+743.txt	1577	0	2	{} | {'struga': 2}
+754.txt	2393	0	2	{} | {'struga': 2}
+756.txt	219	0	2	{} | {'shkup': 2}
+776.txt	1660	0	2	{} | {'shkup': 2}
+784.txt	374	0	2	{} | {'gostivar': 2}
+811.txt	487	0	2	{} | {'shkup': 2}
+598.txt	438	2	5	{'tetov': 2} | {'shkup': 3, 'kumanov': 1, 'gostivar': 1}
+332.txt	1399	1	4	{'villages': 1} | {'shkup': 1, 'kumanov': 2, 'struga': 1}
+807.txt	1189	1	4	{'tetov': 1} | {'shkup': 4}
+817.txt	1532	1	4	{'tetov': 1} | {'shkup': 4}
+116.txt	854	0	3	{} | {'shkup': 1, 'struga': 2}
+120.txt	945	0	3	{} | {'shkup': 1, 'kumanov': 2}
+160.txt	3682	0	3	{} | {'shkup': 1, 'gostivar': 1, 'struga': 1}
+237.txt	1299	0	3	{} | {'shkup': 3}
+250.txt	2254	0	3	{} | {'shkup': 1, 'kumanov': 2}
+273.txt	1864	0	3	{} | {'shkup': 2, 'kercov': 1}
+329.txt	2987	0	3	{} | {'shkup': 3}
+348.txt	901	0	3	{} | {'shkup': 2, 'struga': 1}
+370.txt	926	0	3	{} | {'shkup': 3}
+391.txt	1638	0	3	{} | {'shkup': 3}
+467.txt	1966	0	3	{} | {'shkup': 3}
+532.txt	2021	0	3	{} | {'shkup': 3}
+692.txt	1101	0	3	{} | {'shkup': 3}
+722.txt	788	0	3	{} | {'shkup': 3}
+735.txt	1649	0	3	{} | {'shkup': 1, 'kumanov': 2}
+774.txt	175	0	3	{} | {'shkup': 3}
+727.txt	2472	1	5	{'tetov': 1} | {'shkup': 5}
+100.txt	92	0	4	{} | {'shkup': 4}
+155.txt	1174	0	4	{} | {'shkup': 4}
+218.txt	868	0	4	{} | {'shkup': 4}
+345.txt	1529	0	4	{} | {'shkup': 4}
+488.txt	155	0	4	{} | {'shkup': 3, 'struga': 1}
+648.txt	1028	0	4	{} | {'shkup': 4}
+3.txt	1606	0	5	{} | {'shkup': 4, 'gostivar': 1}
+159.txt	354	0	5	{} | {'shkup': 5}
+307.txt	1210	0	5	{} | {'struga': 5}
+508.txt	1103	0	5	{} | {'kumanov': 1, 'struga': 4}
+568.txt	2300	0	5	{} | {'shkup': 5}
+697.txt	1116	0	5	{} | {'shkup': 5}
+643.txt	1552	1	7	{'tetov': 1} | {'shkup': 4, 'kumanov': 3}
+109.txt	800	0	6	{} | {'shkup': 2, 'struga': 4}
+251.txt	876	0	6	{} | {'shkup': 1, 'struga': 5}
+434.txt	1735	0	6	{} | {'shkup': 5, 'kumanov': 1}
+611.txt	2536	0	6	{} | {'shkup': 1, 'kumanov': 5}
+290.txt	1644	1	9	{'sharr': 1} | {'shkup': 8, 'struga': 1}
+520.txt	320	0	9	{} | {'shkup': 9}
+254.txt	1126	1	11	{'sharr': 1} | {'shkup': 6, 'kumanov': 5}
+334.txt	2251	1	11	{'villages': 1} | {'shkup': 10, 'struga': 1}
+480.txt	3458	2	13	{'tetov': 2} | {'shkup': 6, 'kumanov': 7}
+138.txt	2032	0	13	{} | {'shkup': 2, 'kumanov': 8, 'struga': 3}
+814.txt	1808	0	19	{} | {'shkup': 5, 'kumanov': 12, 'struga': 2}
+460.txt	268	0	22	{} | {'shkup': 1, 'gostivar': 21}

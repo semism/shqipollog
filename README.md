@@ -82,7 +82,9 @@ These rules live in `docs/taxonomy.js` (`rules`, `stems`, `auxiliaryForms`, `sam
   which every edit goes through; other files read that state through their imports and change it with its setters
   (`setEntries`, `setCurrent`, …). Then: the JSON panel, recordings, field builders, tenses and their rules, the counts,
   one `editor-….js` per kind of entry, `form-list.js` (the form and the list), and `main.js` (saving, start-up).
-- `resources/`: reference material (the standard spelling rules). Not published.
+- `resources/`: reference material, not published: the standard spelling rules, a dialectology textbook,
+  `to-read.md` (sources read, to read and to find), and `tweet-corpus/` (tweets from North Macedonia with word lists
+  drawn from them; see its README).
 
 ## Editing
 

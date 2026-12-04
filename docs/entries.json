@@ -5715,5 +5715,127 @@
                 ]
             }
         ]
-    }
+    },
+    {
+        "type": "fjale",
+        "sub": "emra",
+        "date": "2026-12-04",
+        "draft": true,
+        "word": "shpaj",
+        "gender": "femërore",
+        "std": "shtëpi"
+    },
+    {
+        "type": "fjale",
+        "sub": "emra",
+        "date": "2026-12-04",
+        "draft": true,
+        "word": "trau",
+        "gender": "mashkullore",
+        "std": "tru"
+    },
+    {
+        "type": "fjale",
+        "sub": "emra",
+        "date": "2026-12-04",
+        "draft": true,
+        "word": "çataj",
+        "gender": "femërore",
+        "std": "çati"
+    },
+    {
+        "type": "fjale",
+        "sub": "emra",
+        "date": "2026-12-04",
+        "draft": true,
+        "word": "rajni",
+        "gender": "femërore",
+        "std": "rini"
+    },
+    {
+        "type": "fjale",
+        "sub": "emra",
+        "date": "2026-12-04",
+        "draft": true,
+        "word": "misafir",
+        "gender": "mashkullore",
+        "std": "mysafir"
+    },
+    {
+        "type": "fjale",
+        "sub": "emra",
+        "date": "2026-12-04",
+        "draft": true,
+        "word": "ramazon",
+        "gender": "mashkullore",
+        "std": "ramazan"
+    },
+    {
+        "type": "fjale",
+        "sub": "emra",
+        "date": "2026-12-04",
+        "draft": true,
+        "word": "hoxho",
+        "gender": "mashkullore",
+        "std": "hoxhë"
+    },
+    {"type": "fjale", "sub": "emra", "date": "2026-12-04", "draft": true, "word": "vakt"},
+    {"type": "fjale", "sub": "emra", "date": "2026-12-04", "draft": true, "word": "cauc"},
+    {"type": "fjale", "sub": "emra", "date": "2026-12-04", "draft": true, "word": "çaç"},
+    {"type": "fjale", "sub": "emra", "date": "2026-12-04", "draft": true, "word": "loçk"},
+    {"type": "fjale", "sub": "emra", "date": "2026-12-04", "draft": true, "word": "raba"},
+    {"type": "fjale", "sub": "emra", "date": "2026-12-04", "draft": true, "word": "kalla"},
+    {"type": "fjale", "sub": "emra", "date": "2026-12-04", "draft": true, "word": "qif"},
+    {"type": "fjale", "sub": "emra", "date": "2026-12-04", "draft": true, "word": "gjem"},
+    {
+        "type": "fjale",
+        "sub": "folje",
+        "date": "2026-12-04",
+        "draft": true,
+        "words": [{"word": "martohem", "participle": "martau", "participleReview": true}]
+    },
+    {
+        "type": "fjale",
+        "sub": "folje",
+        "date": "2026-12-04",
+        "draft": true,
+        "words": [{"word": "harroj", "participle": "harau", "participleReview": true}]
+    },
+    {
+        "type": "fjale",
+        "sub": "folje",
+        "date": "2026-12-04",
+        "draft": true,
+        "words": [{"word": "mendoj", "participle": "mendau", "participleReview": true}]
+    },
+    {
+        "type": "fjale",
+        "sub": "folje",
+        "date": "2026-12-04",
+        "draft": true,
+        "words": [{"word": "lexoj", "participle": "lexau", "participleReview": true}]
+    },
+    {
+        "type": "fjale",
+        "sub": "folje",
+        "date": "2026-12-04",
+        "draft": true,
+        "words": [{"word": "ndryshoj", "participle": "ndryshau", "participleReview": true}]
+    },
+    {
+        "type": "fjale",
+        "sub": "folje",
+        "date": "2026-12-04",
+        "draft": true,
+        "words": [{"word": "postoj", "participle": "postau", "participleReview": true}]
+    },
+    {
+        "type": "fjale",
+        "sub": "folje",
+        "date": "2026-12-04",
+        "draft": true,
+        "words": [{"word": "paguj", "participle": "pagu", "participleReview": true, "std": "paguaj"}]
+    },
+    {"type": "fjale", "sub": "ndajfolje", "date": "2026-12-04", "draft": true, "word": "deniher", "std": "ndonjëherë"},
+    {"type": "fjale", "sub": "ndajfolje", "date": "2026-12-04", "draft": true, "word": "nzort"}
 ]

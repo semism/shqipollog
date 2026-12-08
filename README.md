@@ -9,21 +9,7 @@ We try to be accurate, but we do not guarantee accuracy.
 The written form of the dialect came about and evolved naturally as SMS and the internet became popular among its speakers. We try to stay as true to it as we can without sacrificing legibility.
 Nonetheless, the spelling we land on will be affected by opinion.
 
-## Conventions and guidelines for linguistic contributors (subject to change)
-- **Region.** For now, the project covers the Tetovo area. Rule of thumb: a word or phrase belongs here if it comes from a place that has TE car license plates.
-
-- **Final ë.** In standard Albanian, whether a word ends in ë does not depend on how it is pronounced today.
-  The rules are mostly about stress: final ë is written when the stress falls on the second-to-last syllable, plus a fixed list of exceptions
-  (e.g. **kalë**, **djalë**, **lumë**, **ujë** are masculine and keep the ë, while **bar** does not). They follow Tosk pronunciation, where these ë's are still heard;
-  in Tetovo they are not.
-  - Source: *Drejtshkrimi i gjuhës shqipe* (1973; Instituti Albanologjik i Prishtinës reprint, 1974), section "ë-ja fundore", §8–9.
-    A copy is in [`resources/drejtshkrimi-i-gjuhes-shqipe-1973.pdf`](resources/drejtshkrimi-i-gjuhes-shqipe-1973.pdf).
-- **For simplicity, this project drops the final ë from all nouns:** kal, djal, lum, uj, bar.
-  Verbs and participles drop it too, unless dropping it would make the form look the same as another form that is pronounced differently:
-  *ai din* / *ato dinë* keep apart, but *ardh* (pjesore) has no such twin, so it is written without ë.
-- **Vowel length is not marked in the spelling** (kal and djal are written alike, although the a in kal is long).
-  Where it matters, note it in the entry's pronunciation field.
-- For anything else, just ask.
+Want to help? See [Contributing](#contributing).
 
 ## Somewhat regular shifts and differences from standard
 
@@ -61,6 +47,73 @@ Simple tenses, for regular verbs:
 - **Not used in the dialect:** *habitore e pakryer* (except kam's *pasksha*, needed for *pasksha ardh*) and *dëshirore e kryer*.
 
 These rules live in `docs/taxonomy.js` (`rules`, `stems`, `auxiliaryForms`, `sameForms`, `unused`); the admin uses them to fill in tables.
+
+# Contributing
+
+Contributions are welcome: new words, missing forms, recordings, corrections, blog posts, and fixes to the site or the admin.
+Adding or editing an entry counts as a contribution just as much as code does.
+
+- **Contributions come in as pull requests.** Fork the repository, make your change on a branch, and open a PR against `main`.
+  Nothing is committed to `main` directly.
+- **Issues are welcome.** Open one to report a wrong or missing form, suggest a word, question a spelling, report a bug on the site,
+  or ask before starting something bigger. You don't need to send a fix with it.
+
+## Adding or editing entries
+
+1. Fork and clone the repository, then run the admin (see [Editing](#editing)):
+
+       python3 serve.py
+
+   and open http://127.0.0.1:8792/admin/. Python 3 is all it needs; install `ffmpeg` too if you want to record (see [Recordings](#recordings)).
+2. Pick an existing entry, or start one from **+ Hyrje e re**. Fill in what you know, following the
+   [language conventions](#language-conventions) below and the [entry format](#entry-format) for that kind of entry
+   (for nouns, see [Adding noun entries](#adding-noun-entries)).
+   - **Leave a box empty rather than guess.** It shows as **—** on the site and someone else can fill it in later.
+   - Set `place` (vendi) to where the word or form comes from, if you know it. Forms differ from village to village, and that is
+     what the project is recording.
+   - Recordings are optional. Record in a quiet room, one clear take per form.
+3. Press **Ruaj** (Ctrl+S). A save that would break the data is refused with the reason; fix it and save again.
+4. Check the result on the site at http://127.0.0.1:8792/.
+5. Commit `docs/entries.json` and any new clips in `docs/audio/`, and open a pull request.
+
+In the pull request, say:
+
+- what you added or changed (which entries);
+- where the words or forms come from: your own speech, a village, a speaker you asked, a written source;
+- anything you were unsure about, so it can be checked.
+
+Keep a PR to one topic (a handful of words, one verb's tables, one post), so it is easy to review.
+Spelling choices can be discussed in the PR; if you disagree with a convention itself, open an issue first.
+
+`draft: true` hides an entry from the site, but it is still in `entries.json` and so in the public repository.
+Don't put anything there you wouldn't want published.
+
+## Code changes
+
+Also through a pull request. There is no build step: the site is the plain files in `docs/`, and the admin and `serve.py` are
+described under [Layout](#layout). Test your change both through `serve.py` and on a narrow (phone-sized) window, and check that
+the admin still saves. For anything larger than a fix, open an issue first to talk it through.
+
+## Language conventions
+
+These are subject to change.
+
+- **Region.** For now, the project covers the Tetovo area. Rule of thumb: a word or phrase belongs here if it comes from a place that has TE car license plates.
+
+- **Final ë.** In standard Albanian, whether a word ends in ë does not depend on how it is pronounced today.
+  The rules are mostly about stress: final ë is written when the stress falls on the second-to-last syllable, plus a fixed list of exceptions
+  (e.g. **kalë**, **djalë**, **lumë**, **ujë** are masculine and keep the ë, while **bar** does not). They follow Tosk pronunciation, where these ë's are still heard;
+  in Tetovo they are not.
+  - Source: *Drejtshkrimi i gjuhës shqipe* (1973; Instituti Albanologjik i Prishtinës reprint, 1974), section "ë-ja fundore", §8–9.
+    A copy is in [`resources/drejtshkrimi-i-gjuhes-shqipe-1973.pdf`](resources/drejtshkrimi-i-gjuhes-shqipe-1973.pdf).
+- **For simplicity, this project drops the final ë from all nouns:** kal, djal, lum, uj, bar.
+  Verbs and participles drop it too, unless dropping it would make the form look the same as another form that is pronounced differently:
+  *ai din* / *ato dinë* keep apart, but *ardh* (pjesore) has no such twin, so it is written without ë.
+- **Vowel length is not marked in the spelling** (kal and djal are written alike, although the a in kal is long).
+  Where it matters, note it in the entry's pronunciation field.
+- For anything else, just ask: open an issue.
+
+The [shifts from standard](#somewhat-regular-shifts-and-differences-from-standard) above show how the dialect's forms usually differ.
 
 # Entry format
 

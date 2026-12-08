@@ -9,16 +9,15 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/ibm-plex-mono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/gentium-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/gentium-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts.css">
     <script>
         try {
             const t = localStorage.getItem('shqipollog-theme');
-            document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'soil' : 'dark');
+            document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'white' : 'black');
         } catch (e) {
-            document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'soil' : 'dark';
+            document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'white' : 'black';
         }
     </script>
     <link rel="stylesheet" href="site.css">
@@ -26,28 +25,31 @@
 
 <body>
     <header class="hero">
-        <img src="tetova.jpg" srcset="tetova-1200.jpg 1200w, tetova.jpg 2400w" sizes="100vw" width="2400" height="1600" alt="Tetova dhe fusha e Pollogut, parë nga mali">
+        <div class="hero-photo"><img src="tetova.jpg" srcset="tetova-1200.jpg 1200w, tetova.jpg 2400w" sizes="100vw" width="2400" height="1600" alt="Tetova dhe fusha e Pollogut, parë nga mali"></div>
+        <script>
+            // a random band of the photo on each visit
+            document.querySelector('.hero-photo img').style.objectPosition = '50% ' + Math.round(Math.random() * 100) + '%';
+        </script>
         <div class="hero-inner">
+            <div class="links">
+                <a href="https://www.instagram.com/shqipollog/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="libri/index.html" title="Fjalori dhe gramatika si libër, pa JavaScript">Versioni i thjeshtë</a>
+                <a href="https://semism.github.io/space/">_semism_</a>
+                <div class="theme-switch">
+                    <span class="theme-name" id="theme-name" aria-hidden="true"></span>
+                    <button class="btn" type="button" id="theme" aria-label="Ndroe temën"></button>
+                </div>
+            </div>
             <div class="brand">
-                <p class="kicker">Malet dhe të folurit</p>
-                <h1>shqi<span class="u">pollog</span><a class="tld" href="https://shqipollog.com/">.com</a></h1>
+                <h1><a class="home" href="https://shqipollog.com/">shqi<span class="u">pollog</span><span class="tld">.com</span></a></h1>
                 <p class="motto"><a href="https://www.instagram.com/p/DKEgJaItXPH/" target="_blank" rel="noopener noreferrer">Shipja</a> <a href="https://www.instagram.com/p/DKEgK6-Nbar/" target="_blank" rel="noopener noreferrer">meriton</a> <a href="https://www.instagram.com/p/DKEgMcfNTlp/" target="_blank" rel="noopener noreferrer">tngjohet</a></p>
             </div>
             <div class="intro">
                 <div class="about">
-                    <p>⛰️ Malet jon fole e gjuhës.</p>
+                    <p>Malet jon fole e gjuhës.</p>
                     <p>Ki projekt mundohet t’ndajfe ta dokumentoje t’folmen e Tetovës me rrethinën.</p>
                     <p class="credit">Vënë re nga (vum roe pi) <a href="https://semism.github.io/space/">_semism_</a></p>
                     <p class="fine">Për shkaki tnatyrës tktij projekti, kit përmbajtja duket tkonsiderohet anekdotale. Mundohena tjena sa ma tsakt, vet dijalektet jon relative, nuk garantojm saktësi absolute.</p>
-                </div>
-                <div class="links">
-                    <a class="btn" href="https://www.instagram.com/shqipollog/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-                    <a class="btn" href="libri/index.html" title="Fjalori dhe gramatika si libër, pa JavaScript">Versioni i thjeshtë</a>
-                    <a class="btn" href="https://semism.github.io/space/">← _semism_</a>
-                    <div class="theme-switch">
-                        <span class="theme-name" id="theme-name" aria-hidden="true"></span>
-                        <button class="btn" type="button" id="theme" aria-label="Ndroe temën"></button>
-                    </div>
                 </div>
             </div>
         </div>

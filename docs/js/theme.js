@@ -1,23 +1,22 @@
-// The theme button: four palettes, its icon and name.
+// The theme button: six palettes, its colours and name.
 
 const themeBtn = document.getElementById('theme');
-// Four palettes, from darkest page to lightest. The button shows the current one's icon (a small inline SVG
-// in the text colour, so it looks the same on every device) and its name sits next to it.
-const ICON_ATTRS = 'viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" '
-    + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-const icon = (body) => `<svg ${ICON_ATTRS}>${body}</svg>`;
-const SUN_RAYS = 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4';
+// Six palettes, from darkest page to lightest. The button is painted in the current one's colours (page on the
+// left, cards on the right) and its name sits next to it. Where the two are close, the card side is drawn a little
+// stronger so the split still shows.
 const THEMES = [
-    ['dark', 'baltë', icon('<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>')],
-    ['grass', 'bar', icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>')],
-    ['soil', 'traull', icon('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12a8.5 8.5 0 0 0 17 0z" fill="currentColor"/>')],
-    ['light', 'letër', icon(`<circle cx="12" cy="12" r="4"/><path d="${SUN_RAYS}"/>`)],
+    ['black', 'zi', '#141414', '#3a3a3a'],
+    ['dark', 'baltë', '#06302c', '#76331a'],
+    ['grass', 'bar', '#06302c', '#f5ead8'],
+    ['soil', 'traull', '#c8b79b', '#8f4e2f'],
+    ['light', 'letër', '#ece3d3', '#c9b08c'],
+    ['white', 'bardh', '#ffffff', '#d4d4d4'],
 ];
 const themeName = document.getElementById('theme-name');
 const themeIndex = () => Math.max(0, THEMES.findIndex((t) => t[0] === document.documentElement.dataset.theme));
 const setThemeLabel = () => {
-    const [, name, svg] = THEMES[themeIndex()];
-    themeBtn.innerHTML = svg;
+    const [, name, page, card] = THEMES[themeIndex()];
+    themeBtn.style.background = `linear-gradient(90deg, ${page} 50%, ${card} 50%)`;
     themeName.textContent = name;
     themeBtn.title = 'Ndroe temën';
     themeBtn.setAttribute('aria-label', `Tema: ${name}. Ndroe temën`);

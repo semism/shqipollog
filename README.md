@@ -9,7 +9,7 @@ We try to be accurate, but we do not guarantee accuracy.
 The written form of the dialect came about and evolved naturally as SMS and the internet became popular among its speakers. We try to stay as true to it as we can without sacrificing legibility.
 Nonetheless, the spelling we land on will be affected by opinion.
 
-Want to help? See [Contributing](#contributing).
+See [Contributing](#contributing).
 
 ## Somewhat regular shifts and differences from standard
 
@@ -50,53 +50,25 @@ These rules live in `docs/taxonomy.js` (`rules`, `stems`, `auxiliaryForms`, `sam
 
 # Contributing
 
-Contributions are welcome: new words, missing forms, recordings, corrections, blog posts, and fixes to the site or the admin.
-Adding or editing an entry counts as a contribution just as much as code does.
+Changes go in as pull requests against `main`. Issues are open for wrong or missing forms, word suggestions, spelling questions and bugs.
 
-- **Contributions come in as pull requests.** Fork the repository, make your change on a branch, and open a PR against `main`.
-  Nothing is committed to `main` directly.
-- **Issues are welcome.** Open one to report a wrong or missing form, suggest a word, question a spelling, report a bug on the site,
-  or ask before starting something bigger. You don't need to send a fix with it.
+## Entries
 
-## Adding or editing entries
+1. `python3 serve.py`, open http://127.0.0.1:8792/admin/ (see [Editing](#editing)). `ffmpeg` is needed only for recording.
+2. Edit an entry or start one from **+ Hyrje e re**, following the [language conventions](#language-conventions-subject-to-change) and the
+   [entry format](#entry-format). Leave unknown forms empty; set `place` when known.
+3. **Ruaj** (Ctrl+S), check the result at http://127.0.0.1:8792/.
+4. Commit `docs/entries.json` and new clips in `docs/audio/`, open a PR. In it: which entries, where the forms come from
+   (own speech, village, speaker, written source), and anything uncertain.
 
-1. Fork and clone the repository, then run the admin (see [Editing](#editing)):
+One topic per PR. `draft: true` entries are still public in `entries.json`.
 
-       python3 serve.py
+## Code
 
-   and open http://127.0.0.1:8792/admin/. Python 3 is all it needs; install `ffmpeg` too if you want to record (see [Recordings](#recordings)).
-2. Pick an existing entry, or start one from **+ Hyrje e re**. Fill in what you know, following the
-   [language conventions](#language-conventions) below and the [entry format](#entry-format) for that kind of entry
-   (for nouns, see [Adding noun entries](#adding-noun-entries)).
-   - **Leave a box empty rather than guess.** It shows as **—** on the site and someone else can fill it in later.
-   - Set `place` (vendi) to where the word or form comes from, if you know it. Forms differ from village to village, and that is
-     what the project is recording.
-   - Recordings are optional. Record in a quiet room, one clear take per form.
-3. Press **Ruaj** (Ctrl+S). A save that would break the data is refused with the reason; fix it and save again.
-4. Check the result on the site at http://127.0.0.1:8792/.
-5. Commit `docs/entries.json` and any new clips in `docs/audio/`, and open a pull request.
+No build step: the site is the files in `docs/`; see [Layout](#layout). Check that the site loads through `serve.py` and the admin still saves.
+For anything larger than a fix, open an issue first.
 
-In the pull request, say:
-
-- what you added or changed (which entries);
-- where the words or forms come from: your own speech, a village, a speaker you asked, a written source;
-- anything you were unsure about, so it can be checked.
-
-Keep a PR to one topic (a handful of words, one verb's tables, one post), so it is easy to review.
-Spelling choices can be discussed in the PR; if you disagree with a convention itself, open an issue first.
-
-`draft: true` hides an entry from the site, but it is still in `entries.json` and so in the public repository.
-Don't put anything there you wouldn't want published.
-
-## Code changes
-
-Also through a pull request. There is no build step: the site is the plain files in `docs/`, and the admin and `serve.py` are
-described under [Layout](#layout). Test your change both through `serve.py` and on a narrow (phone-sized) window, and check that
-the admin still saves. For anything larger than a fix, open an issue first to talk it through.
-
-## Language conventions
-
-These are subject to change.
+## Language conventions (subject to change)
 
 - **Region.** For now, the project covers the Tetovo area. Rule of thumb: a word or phrase belongs here if it comes from a place that has TE car license plates.
 
@@ -113,7 +85,7 @@ These are subject to change.
   Where it matters, note it in the entry's pronunciation field.
 - For anything else, just ask: open an issue.
 
-The [shifts from standard](#somewhat-regular-shifts-and-differences-from-standard) above show how the dialect's forms usually differ.
+See also [shifts from standard](#somewhat-regular-shifts-and-differences-from-standard).
 
 # Entry format
 

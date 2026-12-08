@@ -92,7 +92,7 @@ const cardPng = async (card) => {
     // the solid side face, down-left like on the page (blog posts have no card)
     if (card.classList.contains('entry')) slab(pad, pad + edge);
     ctx.drawImage(shot, pad + edge, pad);
-    ctx.font = `${11 * scale}px 'IBM Plex Mono', ui-monospace, monospace`;
+    ctx.font = `${12 * scale}px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
     ctx.fillStyle = page.color;
     ctx.globalAlpha = 0.6;
     ctx.textAlign = 'right';

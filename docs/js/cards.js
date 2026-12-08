@@ -8,10 +8,10 @@ import { esc, fmt, stdLine } from './format.js';
 import { blocks, cell, listHtml, MISS, playSm, verbClips, wrapTable } from './tables.js';
 import { verbTable } from './tense-pages.js';
 
-const meta = (label, e, cls) => {
-    const when = `${day(e.date)}${e.place ? ', ' + esc(e.place) : ''}`;
-    return `<div class="head"><span class="tag ${cls}">${label}</span><span class="meta">${when}</span></div>`;
-};
+// date and place, top right of a card
+const when = (e) => `<span class="meta">${day(e.date)}${e.place ? ', ' + esc(e.place) : ''}</span>`;
+// the line above a post's or grammar card's title: its category tag, then the date and place
+const meta = (label, e, cls) => `<div class="head"><span class="tag ${cls}">${label}</span>${when(e)}</div>`;
 // A quiet "shpërndaj" link at the bottom of a card: the phone's share sheet where there is one, otherwise copy the link.
 export const shareBtn = (hash, title) => {
     const save = `<button type="button" class="share" data-save="${esc(hash)}">ruaj</button>`;
@@ -169,8 +169,7 @@ const headword = (e) => {
 };
 export const wordCard = (e) => `
     <article class="entry" id="${e.id}">
-        ${meta(LABEL[e.sub] || 'Fjalë', e, 'fjala')}
-        ${headword(e)}
+        <div class="title-row">${headword(e)}${when(e)}</div>
         ${posOf(e) ? `<p class="pos">${fmt(posOf(e))}</p>` : ''}
         ${stdLine(e.std || multiStd(e))}
         ${e.pronunciation ? `<p class="std">shqiptime kryesore: ${fmt(e.pronunciation)}</p>` : ''}

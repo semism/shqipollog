@@ -447,6 +447,7 @@ button.btn { border: 0; cursor: pointer; }
 }
 
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 
 .tag {
     font-family: var(--sans);
@@ -455,7 +456,7 @@ button.btn { border: 0; cursor: pointer; }
     color: var(--c);
 }
 
-.meta { font-family: var(--sans); font-size: 13px; color: var(--muted); opacity: .85; }
+.meta { margin-left: auto; font-family: var(--sans); font-size: 13px; color: var(--muted); opacity: .85; }
 
 .entry h3 {
     font-family: var(--serif);
@@ -468,7 +469,7 @@ button.btn { border: 0; cursor: pointer; }
 
 .entry h3 .def { font-weight: 400; font-style: italic; font-size: .72em; margin-left: .35em; }
 
-.pos { font-style: italic; font-size: 15px; color: var(--muted); }
+.pos { font-style: italic; font-size: 15px; color: var(--fjala); }
 
 .lemma { display: grid; gap: 4px; }
 .lemma h4 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.2; }

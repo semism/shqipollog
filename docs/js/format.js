@@ -29,3 +29,8 @@ export const fmt = (s) => linkify(esc(s))
 export const { norm } = SHARED;
 export const slug = (t) => norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const stdLine = (t) => (t ? `<p class="std">std: ${fmt(t)}</p>` : '');
+
+// the entries whose text links to this one
+const linksTo = (e, target) => [...JSON.stringify(e).matchAll(/\[\[(.+?)\]\]|\]\(#([^)\s]+)\)/g)]
+    .some(([, title, id]) => (id ? id === target.id : entryByTitle(title) === target));
+export const mentionsOf = (target) => ENTRIES.filter((e) => e !== target && linksTo(e, target));

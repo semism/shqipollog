@@ -64,7 +64,7 @@ export const verbEditor = (e) => {
             el('p', { class: 'hint' }, 'Pjesorja: një për rresht nëse ka variacione. Përdoret për t’i mbushur kohët e përbëra.'),
             w.conjugation.map((tenseMood, i) => tenseBox(w, tenseMood, i, redraw)),
             el('div', { class: 'adds sub-box' }, el('button', { class: 'btn small', type: 'button', disabled: !freeCombo(w), onclick: addTense }, '+ Kohë')),
-            el('p', { class: 'hint' }, 'Kohët që mungojnë këtu, faqja i merr vetë nga Gramatika nëse folja është atje (me të njëjtin word ose std).'),
+            el('p', { class: 'hint' }, 'Kohët që mungojnë këtu, faqja i merr vetë nga Gramatika nëse folja është atje (me të njëjtën fjalë ose standarde).'),
         );
     };
     const addVerb = () => {

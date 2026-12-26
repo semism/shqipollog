@@ -1,4 +1,4 @@
-// Recordings: the microphone, playing clips and pieces, the headword's ● row and the small ● under every form.
+// Recordings: the microphone, playing clips and pieces, the headword's ● row and the small ● beside every form.
 
 import { SHARED } from '/shared.js';
 import { changed, el, norm, SERVED, set } from './core.js';
@@ -85,22 +85,24 @@ const readLength = (path) => {
     }
     return lengths.get(path);
 };
-const showLength = async (tag) => {
-    const text = await readLength(tag.dataset.path);
-    if (text !== null) tag.textContent = text;
-    else {
-        tag.textContent = 'mungon skedari';
-        tag.title = tag.dataset.path;
-    }
-};
-const lengthWatcher = new IntersectionObserver((seen) => seen.forEach((x) => {
+const onLength = new WeakMap();   // element → what to do with its clip's length
+const lengthWatcher = new IntersectionObserver((seen) => seen.forEach(async (x) => {
     if (!x.isIntersecting) return;
     lengthWatcher.unobserve(x.target);
-    showLength(x.target);
+    const { path, show } = onLength.get(x.target);
+    show(await readLength(path));
 }));
-const clipLength = (path) => {
-    const tag = el('span', { class: 'clip-len', 'data-path': path });
+// read a clip's length once its element is on screen; show gets null when the file is missing
+const watchLength = (tag, path, show) => {
+    onLength.set(tag, { path, show });
     lengthWatcher.observe(tag);
+};
+const clipLength = (path) => {
+    const tag = el('span', { class: 'clip-len' });
+    watchLength(tag, path, (length) => {
+        tag.textContent = length === null ? 'mungon skedari' : length;
+        if (length === null) tag.title = path;
+    });
     return tag;
 };
 
@@ -152,7 +154,8 @@ export const recorder = (obj) => {
     return el('div', { class: 'rec' }, el('label', {}, 'audio'), btn, tools, status);
 };
 
-// A small ● for one form; once recorded, ▶ and ✕. The clip goes in owner.audios[form].
+// The two small buttons of one form: ● and, if the site can build it from pieces, ▷; once recorded, ▶ and ✕.
+// ▶ takes the place of ■, so a second click after a recording never lands on ✕. The clip goes in owner.audios[form].
 const formMic = (owner, form) => {
     let live = false;
     const box = el('span', { class: 'mic' });
@@ -200,19 +203,29 @@ const formMic = (owner, form) => {
         const own = owner.conjugation ? SHARED.clipsOf(owner) : owner.audios;
         return SHARED.clipChain(own, form, owner.conjugation ? helper() : null);
     };
+    const playButton = (path) => {
+        const play = el('button', { class: 'm', type: 'button', title: `Dëgjo: ${form}`, onclick: () => playClip(path) }, '▶');
+        watchLength(play, path, (length) => {
+            if (length) play.title = `Dëgjo: ${form} (${length})`;
+            if (length !== null) return;
+            play.textContent = '!';
+            play.title = `Mungon skedari: ${path}`;
+            play.classList.add('missing');
+        });
+        return play;
+    };
     const draw = () => {
         const has = clip();
-        const ready = has && !live;
-        const chain = !has && !live ? piecesOf() : null;
-        const piecesTitle = chain && `Dëgjo nga pjesët (${chain.paths.length}): ${form}. Inçizimi i vet e zëvendëson.`;
-        const playPieces = chain ? el('button', { class: 'm linked', type: 'button', title: piecesTitle, onclick: () => playChain(chain.paths) }, '▶ pjesët') : null;
-        const play = el('button', { class: 'm', type: 'button', title: `Dëgjo: ${form}`, onclick: () => playClip(has) }, '▶');
+        if (has && !live) {
+            const remove = el('button', { class: 'm', type: 'button', title: `Hiqe inçizimin: ${form}`, onclick: forget }, '✕');
+            return box.replaceChildren(playButton(has), remove);
+        }
         const recordTitle = live ? 'Ndalo dhe ruaje' : `Inçizo: ${form}`;
         const record = el('button', { class: 'm' + (live ? ' live' : ''), type: 'button', disabled: !SERVED, title: recordTitle, onclick: toggle }, live ? '■' : '●');
-        const remove = el('button', { class: 'm', type: 'button', title: `Hiqe inçizimin: ${form}`, onclick: forget }, '✕');
-        // replaceChildren would print null as "null": drop the empty slots
-        const parts = ready ? [playPieces, play, clipLength(has), remove, msg] : [playPieces, record, msg];
-        box.replaceChildren(...parts.filter(Boolean));
+        const chain = live || msg.textContent ? null : piecesOf();
+        const piecesTitle = chain && `Dëgjo nga pjesët (${chain.paths.length}): ${form}. Inçizimi i vet e zëvendëson.`;
+        const playPieces = chain && el('button', { class: 'm', type: 'button', title: piecesTitle, onclick: () => playChain(chain.paths) }, '▷');
+        box.replaceChildren(record, playPieces || msg);
     };
     draw();
     return box;
@@ -222,9 +235,7 @@ export const formMics = (owner, getForms) => {
     const box = el('div', { class: 'mics' });
     box.redraw = () => {
         const forms = [...new Set(getForms().map((f) => String(f).trim()).filter(Boolean))];
-        // with several forms, each mic says which form it is for
-        const micFor = (f) => el('span', { class: 'mic-form' }, forms.length > 1 ? el('span', { class: 'mic-label' }, f) : null, formMic(owner, f));
-        box.replaceChildren(...forms.map(micFor));
+        box.replaceChildren(...forms.map((f) => formMic(owner, f)));
     };
     box.redraw();
     return box;

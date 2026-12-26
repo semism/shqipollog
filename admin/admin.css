@@ -1,42 +1,60 @@
 :root {
-    --bg: #06302c;
-    --panel: #0a3a35;
-    --field: rgba(255, 244, 226, .06);
-    --field-focus: rgba(255, 244, 226, .11);
-    --text: #fff4e2;
-    --muted: #d9c9b2;
-    --faint: rgba(217, 201, 178, .55);
-    --line: rgba(217, 201, 178, .22);
-    --accent: #76331a;
-    --accent-text: #fff4e2;
-    --hover: rgba(255, 244, 226, .06);
-    --pressed: rgba(255, 244, 226, .12);
+    --bg: #141414;
+    --bar: #101010;
+    --panel: #1f1f1f;
+    --field: rgba(255, 255, 255, .06);
+    --field-focus: rgba(255, 255, 255, .11);
+    --text: #ececec;
+    --muted: #a6a6a6;
+    --faint: rgba(166, 166, 166, .75);
+    --line: rgba(255, 255, 255, .16);
+    --accent: #3a3a3a;
+    --accent-text: #ececec;
+    --hover: rgba(255, 255, 255, .06);
+    --pressed: rgba(255, 255, 255, .12);
     --draft: #e9b872;
-    --danger: #ff6b7f;
-    --ok: #8fc1a9;
-    --auto: rgba(143, 193, 169, .26);
+    --danger: #ff8a98;
+    --ok: #86c9ad;
+    --auto: rgba(134, 201, 173, .24);
     --serif: 'Fraunces', Georgia, serif;
     --sans: 'Space Grotesk', system-ui, sans-serif;
     --mono: 'IBM Plex Mono', ui-monospace, monospace;
     color-scheme: dark;
 }
 :root[data-theme="light"] {
-    --bg: #ece3d3;
-    --panel: #f5ecdd;
-    --field: rgba(90, 38, 19, .05);
-    --field-focus: rgba(90, 38, 19, .09);
-    --text: #2a170d;
-    --muted: #6e5a46;
-    --faint: rgba(110, 90, 70, .7);
-    --line: rgba(90, 38, 19, .2);
-    --accent: #76331a;
-    --hover: rgba(90, 38, 19, .06);
-    --pressed: rgba(90, 38, 19, .12);
+    --bg: #fff;
+    --bar: #f9f9f9;
+    --panel: #f5f5f5;
+    --field: rgba(0, 0, 0, .04);
+    --field-focus: rgba(0, 0, 0, .07);
+    --text: #1a1a1a;
+    --muted: #666;
+    --faint: rgba(90, 90, 90, .8);
+    --line: rgba(0, 0, 0, .16);
+    --accent: #1c1c1c;
+    --accent-text: #fff;
+    --hover: rgba(0, 0, 0, .04);
+    --pressed: rgba(0, 0, 0, .09);
     --draft: #9a6210;
     --danger: #c2334b;
     --ok: #2f6f5a;
-    --auto: rgba(47, 111, 90, .2);
+    --auto: rgba(47, 111, 90, .18);
     color-scheme: light;
+}
+:root[data-theme="navy"] {
+    --bg: #101b31;
+    --bar: #0e182b;
+    --panel: #1a2744;
+    --field: rgba(190, 210, 255, .08);
+    --field-focus: rgba(190, 210, 255, .15);
+    --text: #e8edf7;
+    --muted: #a3b2cc;
+    --faint: rgba(163, 178, 204, .8);
+    --line: rgba(190, 210, 255, .2);
+    --accent: #34497a;
+    --accent-text: #e8edf7;
+    --hover: rgba(190, 210, 255, .08);
+    --pressed: rgba(190, 210, 255, .15);
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -44,8 +62,8 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
-.bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex: none; }
-.bar h1 { margin: 0; font: 600 20px var(--serif); }
+.bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--bar); border-bottom: 1px solid var(--line); flex: none; }
+.bar h1 { margin: 0; font: 600 20px var(--serif); color: #da291c; }
 .bar h1 span { font-weight: 400; color: var(--muted); }
 .bar .grow { flex: 1; }
 #status { color: var(--muted); font-size: 13px; }
@@ -132,7 +150,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--l
 .grid { border-collapse: collapse; margin: 4px 0 8px; }
 .grid th { font: 12px var(--mono); color: var(--muted); font-weight: 400; text-align: left; padding: 2px 6px; white-space: nowrap; }
 .grid th small { display: block; font-size: 11px; opacity: .75; }
-.grid td { padding: 2px 3px; min-width: 120px; }
+.grid th.number { color: var(--text); }
+.grid tbody + tbody .number { padding-top: 16px; }
+.grid td { padding: 2px 3px; min-width: 150px; }
 .grid textarea { min-height: 30px; padding: 3px 7px; resize: none; }
 .grid .gs { border-left: 1px solid var(--line); padding-left: 8px; }
 .scroll { overflow-x: auto; }
@@ -176,21 +196,20 @@ textarea.auto, textarea.auto:focus { background: var(--auto); }
 .rec .live { color: #fff; background: #b3261e; }
 .rec .hint { margin: 0; }
 
-/* per-form mics under a form box: ● (record), ▶ ✕ once recorded */
-.fcell { display: grid; gap: 2px; }
+/* per-form mics right of a form box, one line per form. Their column keeps its width when empty, so typing moves nothing */
+.fcell { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 4px; align-items: start; }
 .art-wrap { display: flex; align-items: baseline; gap: 6px; }
 .art-wrap > input, .art-wrap > textarea { flex: 1; min-width: 0; }
 .art { font: 13px var(--mono); color: var(--muted); min-width: 1.2em; text-align: right; }
-.mics { display: flex; flex-wrap: wrap; gap: 2px 8px; min-height: 0; }
-.mic-form { display: inline-flex; align-items: center; gap: 3px; }
-.mic-label { font-size: 11px; color: var(--faint); }
-.mic { display: inline-flex; align-items: center; gap: 2px; }
-.mic .m { all: unset; cursor: pointer; font-size: 11px; line-height: 1; padding: 2px 4px; border-radius: 4px; color: var(--faint); }
+.mics { flex: none; width: 44px; padding-top: 6px; }
+.grid .mics { padding-top: 4px; }
+.mic { display: flex; align-items: center; height: 21px; }
+.mic .m { all: unset; cursor: pointer; font-size: 11px; line-height: 1; width: 20px; padding: 4px 0; text-align: center; border-radius: 4px; color: var(--faint); }
 .mic .m:hover { color: var(--text); background: var(--hover); }
 .mic .m:disabled { cursor: default; opacity: .4; }
 .mic .m.live { color: #fff; background: #b3261e; }
 .mic-msg { font: 11px var(--mono); color: var(--faint); }
 .clip-len { font: 11px var(--mono); color: var(--faint); }
 .rec .clip-len { font-size: 12px; }
-.mic .m.linked { font-style: italic; color: var(--muted); }
+.mic .m.missing { color: var(--danger); font-weight: 700; }
 .tag-audio { color: var(--faint); font-size: 11px; margin-left: 6px; font-family: var(--mono); white-space: nowrap; }

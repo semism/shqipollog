@@ -1,4 +1,4 @@
-// Gramatikë tense pages: mood chips, the grammar entry, and a verb table from a random (or searched) Fjalor verb;
+// Gramatikë tense pages: the mood row, the grammar entry, and a verb table from a random (or searched) Fjalor verb;
 // pjesorja and përcjellorja pages. wireVerbPicker() makes the verb search and "qetër" work.
 
 import { TAXONOMY } from '../taxonomy.js';
@@ -6,10 +6,10 @@ import { LABEL, verbKey } from './labels.js';
 import { asList, comboKey, COMBOS, ENTRIES, personsOf, VERBS } from './data.js';
 import { esc, fmt, norm, slug, stdLine } from './format.js';
 import { personBlock, table, verbClips } from './tables.js';
-import { caption, chipRow, formsFor, missMsg, reviewNote, ruleLine, shareBtn } from './cards.js';
+import { caption, chipRow, formsFor, missMsg, ruleLine, shareBtn } from './cards.js';
 import { renderView, state, view } from './views.js';
 
-// A tense page: mood chips, then the grammar entry. Its table shows a random Fjalor verb with this tense
+// A tense page: the mood row, then the grammar entry. Its table shows a random Fjalor verb with this tense
 // and the search above it swaps in any verb that has it.
 export const TENSE_IDS = TAXONOMY.tenses.map((k) => k.id);
 const pickState = { verb: null, rand: {}, shown: {} };
@@ -24,16 +24,16 @@ const poolFor = (c) => VERBS.filter((v) => {
 });
 const pickerHtml = (pool, label) => (pool.length ? `
         <div class="vpick">
-            <input type="search" class="vq" placeholder="kërko folje…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${label}">
+            <input type="search" class="vq" placeholder="Kërko folje…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${label}">
             ${pool.length > 1 ? '<button type="button" class="vrand">qetër</button>' : ''}
         </div>
         <div class="vsug" hidden></div>` : '');
 const gramEntryFor = (c) => ENTRIES.find((e) => e.type === 'gramatike' && e.tense === c.tense && e.mood === c.mood);
-// A verb table for one tense + mood. heads: show each verb's word/std above its columns.
-export const verbTable = (ws, c, heads = true) => {
+// A verb table for one tense + mood: each verb's word and std above its forms, then a column for each variant.
+const verbTable = (ws, c) => {
     const columnsOf = (w) => {
         const forms = formsFor(w, c) || {};
-        return { word: heads ? w.word : '', std: heads ? w.std : '', forms, variants: forms.variants, audios: verbClips(w) };
+        return { word: w.word, std: w.std, forms, variants: forms.variants, audios: verbClips(w) };
     };
     return table(personBlock(ws.map(columnsOf), personsOf(c.mood)));
 };
@@ -52,13 +52,13 @@ const shownFor = (c) => {
     const v = pool.find((x) => verbKey(x.w) === pickState.rand[key]);
     return { verbs: [v.w], link: v.e.id };
 };
-const toDictionary = (link) => (link ? `<p class="miss-key"><a href="#${link}">te fjalori →</a></p>` : '');
+const toDictionary = (link) => (link ? `<p class="to-word"><a href="#${link}">te fjalori →</a></p>` : '');
 export const tensePage = (tense) => {
     const moods = COMBOS.filter((c) => c.tense === tense);
     const current = moods.find((c) => c.mood === state.v[tense]) || moods.find((c) => gramEntryFor(c)) || moods[0];
     const empty = (c) => !gramEntryFor(c) && !poolFor(c).length;
-    const moodChip = (c) => ({ label: c.mood, attrs: `data-v="${esc(c.mood)}"`, pressed: c === current, empty: empty(c) });
-    const pills = moods.length > 1 ? chipRow(moods.map(moodChip), { big: true, label: 'Mënyra' }) : '';
+    const chip = (c) => ({ label: c.mood, attrs: `data-v="${esc(c.mood)}"`, pressed: c === current, empty: empty(c) });
+    const pills = moods.length > 1 ? chipRow(moods.map(chip), { big: true, label: 'Mënyra' }) : '';
     const g = gramEntryFor(current);
     const rule = ruleLine(current.tense, current.mood);
     const shown = shownFor(current);
@@ -66,7 +66,7 @@ export const tensePage = (tense) => {
     const pool = poolFor(current);
     const picker = pickerHtml(pool, 'Kërko folje për kët koh');
     const body = shown.verbs.length
-        ? verbTable(shown.verbs, current) + reviewNote(shown.verbs, current) + toDictionary(shown.link)
+        ? verbTable(shown.verbs, current) + toDictionary(shown.link)
         : missMsg(current);
     const parts = [
         ...(g ? g.intro || [] : []).map((t) => `<p>${fmt(t)}</p>`),
@@ -75,10 +75,10 @@ export const tensePage = (tense) => {
         body,
         ...(g ? g.footnotes || [] : []).map((n) => `<p class="note">${fmt(n)}</p>`),
     ].join('');
-    return `<section class="gview"><h2>${esc(LABEL[tense])}</h2>${pills}
+    const share = shareBtn(g ? g.id : slug(LABEL[tense]), `${LABEL[tense]}${g ? ', ' + g.mood : ''}`);
+    return `<section class="gview"><div class="title-row"><h2>${esc(LABEL[tense])}</h2>${share}</div>${pills}
         <article class="entry conjugate"${g ? ` id="${g.id}"` : ''} data-tense="${esc(current.tense)}" data-mood="${esc(current.mood)}">
             ${g ? stdLine(g.std) : ''}<div class="forms">${parts}</div>${g ? caption(g.text) : ''}
-            ${shareBtn(g ? g.id : slug(LABEL[tense]), `${LABEL[tense]}${g ? ', ' + g.mood : ''}`)}
         </article></section>`;
 };
 // One verb's pjesore, or its përcjellore (TAXONOMY.gerund.pre + pjesore).
@@ -99,8 +99,8 @@ export const nonFiniteView = (c, title) => {
         body = lemma + forms + toDictionary(shown.link);
     }
     const forms = `<div class="forms">${rule}${pickerHtml(pool, 'Kërko folje')}${body}</div>`;
-    const card = `<article class="entry conjugate" data-tense="${c.tense}" data-mood="">${forms}${shareBtn(slug(title), title)}</article>`;
-    return `<section class="gview"><h2>${title}</h2>${card}</section>`;
+    const card = `<article class="entry conjugate" data-tense="${c.tense}" data-mood="">${forms}</article>`;
+    return `<section class="gview"><div class="title-row"><h2>${title}</h2>${shareBtn(slug(title), title)}</div>${card}</section>`;
 };
 
 // the tense page (or pjesore / përcjellore view) a control is in

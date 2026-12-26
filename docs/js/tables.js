@@ -31,7 +31,11 @@ const headCell = (h) => {
 export const MISS = '\u0000';
 export const cell = (v, au) => {
     if (v === MISS) return '<span class="miss" title="mungon e dhona">—</span>';
-    return v ? fmt(v) + playSm(au, v) : '';
+    if (!v) return '';
+    const play = playSm(au, v);
+    // ▶ stays on the line of the last word (a form with **bold** or {highlight} is left whole)
+    const lastWord = play && !/[*{}[\]]/.test(v) && v.match(/^(.*\s)?(\S+)$/);
+    return lastWord ? `${fmt(lastWord[1] || '')}<span class="with-play">${fmt(lastWord[2])}${play}</span>` : fmt(v) + play;
 };
 export const wrapTable = (t) => {
     const key = t.includes('class="miss"') ? '<p class="miss-key">— mungon e dhona</p>' : '';
@@ -93,6 +97,14 @@ export const personBlock = (words, keys = PERSON_KEYS) => {
     const result = { rows, table: cells, audios: cols.map((c) => c.audios) };
     if (cols.some((c) => c.head)) result.heads = cols.map((c) => c.head);
     return result;
+};
+
+// One tense on a verb's page: a column for its forms and one for each variant, without names above them.
+// A card with several verbs has each verb's word above its own columns.
+export const tenseTable = (words, keys) => {
+    const { heads, ...block } = personBlock(words, keys);
+    const named = words.some((w) => w.word);
+    return table(named ? { ...block, heads: heads.map((h) => (h === 'variant' ? '' : h)) } : block);
 };
 
 export const gramForms = (e) => {

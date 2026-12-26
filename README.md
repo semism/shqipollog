@@ -97,10 +97,11 @@ See also [shifts from standard](#somewhat-regular-shifts-and-differences-from-st
   - `docs/index.html`, `docs/site.css` and `docs/js/`: render them. The scripts are ES modules: `index.html` loads `js/main.js`,
     and each file's `import` lines say exactly what it uses from which file (it exports only what others use). The files:
     `labels.js` (tabs, menu items, labels), `data.js` (the entries, link ids, search text), `format.js` (text, links),
-    `tables.js`, `cards.js`, `tense-pages.js` (Gramatikë tense pages), `views.js` (tabs, filters, pages, search),
-    `audio.js`, `share-save.js` (shpërndaj, ruaj as PNG), `theme.js`, and `main.js` (start-up).
+    `tables.js`, `cards.js`, `word-list.js` (the Fjalor list), `tense-pages.js` (Gramatikë tense pages), `views.js` (tabs, filters, pages, search),
+    `audio.js`, `share-save.js` (shpërndaj, ruaj as PNG), `theme.js` (the three themes: bardh, zi, blu), and `main.js` (start-up).
     Modules need a web server: open the site through `serve.py` (or GitHub Pages), not as a file from disk.
-  - `docs/shared.js`: logic the site and the admin both use (search matching, "nuk përdoret", the rule text).
+  - `docs/rreth.html`: the "Rreth nesh" page. It uses `site.css` and `js/theme.js`.
+  - `docs/shared.js`: logic the site and the admin both use (comparing text without accents, the alphabet, a noun's derived cases, "nuk përdoret", the rule text).
 - `docs/audio/`: recordings made in the admin (see Editing). `docs/vendor/`: html2canvas, for the "ruaj" (save as PNG) button.
 - `admin/` (`index.html`, `admin.css`, `js/`) and `serve.py`: the editor. Not published. `admin/js/` holds its ES modules;
   `admin/index.html` loads `main.js`. `core.js` holds the open state (`entries`, `current`, `dirty`, `filter`) and `changed()`,
@@ -138,8 +139,9 @@ Every word and every form can have a recording; all of it is optional. The site 
 **Recording (admin, needs `serve.py` running):**
 
 - **● inçizo** next to a word records the headword. **■ ndalo** stops; the clip is saved right away and shows as ▶ (with its length) and ✕.
-- The small **●** under every form box records that one form: table cells (every tense, every variant column), pjesore,
+- The small **●** to the right of every form box records that one form: table cells (every tense, every variant column), pjesore,
   noun declension cells, variant words. A box with several forms (one per line) gets one ● per form.
+  Once recorded, ▶ (hover for its length) and ✕ take its place; a red **!** means the file is missing.
 - A verb's headword *is* its e tashme (dëftore) "un", so those two share one recording: recording either one sets both.
 - The browser asks for the microphone the first time (works because the admin runs on 127.0.0.1).
 - Recordings are linked to the entry only when you **save** (Ruaj). Restarting `serve.py` changes the admin's token, so an admin tab
@@ -162,7 +164,7 @@ older iPhones can't play).
 recordings, then (verbs only) in the helper verb's (kom), so kom's forms, recorded once, serve every verb's compound tenses.
 `'` and `’` count as the same. Joined pieces don't sound as natural as one take, so they are a stand-in: a recording of the whole form
 always wins, and removing it (✕) brings the pieces back. The logic is `SHARED.clipChain` in `docs/shared.js`, used by site and admin alike.
-In the admin such a form shows *▶ pjesët* next to its ●.
+In the admin such a form shows a hollow *▷* next to its ●.
 
 **Keeping track:** each entry's header in the admin shows **🎙 own · pjesët built from pieces · pa nothing yet**, counting each
 distinct form once. The **Pjesët** filter lists the entries that still have forms built from pieces, i.e. still to record properly.
@@ -193,7 +195,7 @@ Shared optional fields, shown in this order on the card:
 
 | Field | Shows |
 |---|---|
-| `std: 'borë'` | standard form, omit if identical |
+| `std: 'borë'` | standard form, also when it is the same as the word; links to fjalorthi.com on the word page, several split by `/` or `,` |
 | `pronunciation: 'shæj/shaj/shoj'` | "shqiptime kryesore: …" |
 | `audio: 'audio/vdore-1a2b3c.mp3'` | ▶ next to the headword (folje, mbiemra: on each word in `words` instead) |
 | `audios: { 'vdora': 'audio/vdora-1a2b.mp3' }` | ▶ next to that form wherever it shows (tables, variants, pjesore); keyed by the form's exact spelling, so the same form in several tenses shares one clip (folje, mbiemra: on each word) |
@@ -227,17 +229,18 @@ Anything missing in a table shows as a faint **—** ("— mungon e dhona"); a t
 }
 ```
 
-The card has a **Koha** dropdown with every tense the site knows, and chips for that tense's moods. All verb forms live here, in the verb's
+The verb's page has a row of moods, and shows every tense of the picked one, with a column for each of its
+`variants`. All verb forms live here, in the verb's
 own `conjugation`; Gramatikë pages show them from here. A verb with `draft: true` stays off the site entirely.
 
 The valid tense/mood pairs are in `TAXONOMY.tenses` and `TAXONOMY.moods`. Pairs listed in `TAXONOMY.sameForms` share their forms:
 E ardhmja e së shkuarës (dëftore) is stored as E tashmja (kushtore), and E ardhmja e përparme e së shkuarës (dëftore) as E kryera e përbërë (kushtore).
 The admin edits them once; the site shows the same forms for both.
 
-Pairs in `TAXONOMY.unused` (e.g. E pakryera habitore) don't exist in the dialect: the card says **Nuk përdoret.** instead of **Ende mungojn.**,
-and the dropdown marks a tense "— nuk përdoret" when none of its moods are used. The helper verb (kam) is exempt for the pairs a rule takes from it.
+Pairs in `TAXONOMY.unused` (e.g. E pakryera habitore) don't exist in the dialect: the verb's page names them after
+**Nuk përdoret** instead of **Ende mungojn**. The helper verb (kam) is exempt for the pairs a rule takes from it.
 
-Each verb can have `participle: 'kon'` (pjesore; or a list for variations, `participle: ['pat', 'pas']`); the site shows it above the dropdown.
+Each verb can have `participle: 'kon'` (pjesore; or a list for variations, `participle: ['pat', 'pas']`); the site shows it under the verb.
 
 `TAXONOMY.rules` says how compound tenses are built: from the helper verb (`TAXONOMY.auxiliary`, the folje whose std is `kam`),
 or from the verb itself, with a particle in front (`dë `, `t’`) and the participle after. In the admin, adding one of those tenses fills it in,
@@ -309,7 +312,7 @@ on the word) and nothing is added. Variants follow their word. Recordings are ke
 ### Ndajfolje
 
 ```js
-{ type: 'fjale', sub: 'ndajfolje', word: 'shtaj', adverbKinds: ['kohe'], std: 'tash', variants: ['shtahi'], meaning: ['…'] }
+{ type: 'fjale', sub: 'ndajfolje', word: 'shtaj', adverbKinds: ['kohe'], std: 'tani', variants: ['shtahi'], meaning: ['…'] }
 ```
 
 `adverbKinds`: one or more of the types in `TAXONOMY.adverbKinds` (vendi, kohe, menyre, sasie, shkaku, qellimi); the site shows them as *ndajfolje kohe, vendi*.
@@ -317,7 +320,7 @@ A `pos: '…'` string, if present, is shown instead.
 
 ## Gramatikë: `type: 'gramatike'`
 
-Every tense in `TAXONOMY.tenses` has a page, with chips for its moods. Each tense + mood shows the Gramatikë entry for that pair
+Every tense in `TAXONOMY.tenses` has a page, with a row of its moods. Each tense + mood shows the Gramatikë entry for that pair
 if there is one (`intro`, a **formimi** line taken from `TAXONOMY.rules`, `footnotes`, `text`), and a table with a random Fjalor verb
 that has forms for that pair. The search box above the table swaps in another verb; **qetër** picks another at random.
 
@@ -404,8 +407,8 @@ Empty cells in a table are `''`.
 
 ## The static book (`docs/libri/`)
 
-The whole site as plain HTML, for readers without JavaScript: no scripts, no styling. The main page links to it in a
-`<noscript>` line, which only shows when JavaScript is off. One page per letter of the Albanian alphabet (`a.html`,
+The whole site as plain HTML, for readers without JavaScript: no scripts, no styling. The header links to it as
+**Versioni i thjeshtë**, and so does a `<noscript>` line that only shows when JavaScript is off. One page per letter of the Albanian alphabet (`a.html`,
 `sh.html`, `cc.html` for ç, `ee.html` for ë…), plus `gramatike.html`, `blog.html` and the contents, `index.html`.
 Every entry keeps its site link id, so `libri/v.html#vdore` is the site's `#vdore`. Verb tenses are folded in
 `<details>` (the first one open); headword recordings play in the browser's own player.
@@ -413,6 +416,12 @@ Every entry keeps its site link id, so `libri/v.html#vdore` is the site's `#vdor
 It is not rebuilt on save: press **Rigjenero librin statik** in the admin (with everything saved; it is built from
 the saved entries, drafts left out). That rewrites `docs/libri/` and removes letter pages that no longer have words.
 Commit it with the rest of `docs/`. The code is `admin/js/book.js`; `serve.py` writes the files (`/api/book`).
+
+## Search
+
+The search box looks through everything an entry says, not its ids, dates or file names. A word and its std match anywhere in them, other text
+from the start of a word, and a kind or gender (*folje*, *femërore*) only when typed in full. The words that fit best come first, and Enter opens
+the first one. The code is `prepareSearch` and `matches` in `docs/js/data.js`, and `fit` in `docs/js/word-list.js`.
 
 ## Links
 

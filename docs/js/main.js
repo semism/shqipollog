@@ -1,5 +1,5 @@
 // Starting the site: boot() prepares the entries, hooks up every control, then opens what the address (#…) points to.
-// Also: coming back to the same place after a refresh, and the phone's sliding search bar.
+// Also: coming back to the same place after a refresh, and the phone's sliding top bar.
 
 import { TAXONOMY } from '../taxonomy.js';
 import { ITEMS, TABS } from './labels.js';
@@ -7,8 +7,7 @@ import { byId, ENTRIES, prepareEntries } from './data.js';
 import { slug } from './format.js';
 import { wireVerbPicker } from './tense-pages.js';
 import {
-    listKey, render, search, state, TAB_OF_TYPE, wireCardChips, wirePager, wireSearch, wireTabsAndPanel,
-    wireTenseSelect,
+    listKey, render, search, state, TAB_OF_TYPE, wireMoods, wirePager, wireSearch, wireTabsAndPanel,
 } from './views.js';
 import { wirePlayer } from './audio.js';
 import { wireSave, wireShare } from './share-save.js';
@@ -18,9 +17,14 @@ import { wireTheme } from './theme.js';
 const openHash = () => {
     const h = decodeURIComponent(location.hash.slice(1));
     let target = null;
+    // leaving the Fjalor list for a word keeps the list's scroll position for the way back
+    const wasOpen = state.open;
+    if (state.tab === 'fjalor' && !wasOpen) state.listY = scrollY;
+    state.open = null;
     const item = ITEMS.find((x) => slug(x.label) === h);
-    if (TABS.some((t) => t.id === h)) {
-        state.tab = h;
+    if (!h || TABS.some((t) => t.id === h)) {
+        state.tab = h || 'fjalor';
+        if (state.tab === 'fjalor') state.fjalor = 'all';
     } else if (TAXONOMY.dictionaryCategories.some((x) => x.id === h)) {
         state.tab = 'fjalor';
         state.fjalor = h;
@@ -32,18 +36,23 @@ const openHash = () => {
         state.item = item.id;
     } else if (byId[h]) {
         const e = byId[h];
-        search.value = '';
         state.tab = TAB_OF_TYPE[e.type];
+        if (e.type !== 'fjale') search.value = '';
         if (e.type === 'gramatike') {
             state.item = e.item;
             state.v[e.item] = e.v;
+        } else if (e.type === 'fjale') {
+            state.open = h;
+            if (state.fjalor !== e.sub) state.fjalor = 'all';
         } else {
-            state[state.tab] = 'all';
+            state.blog = 'all';
             state.pageTo = h;
             target = h;
         }
     }
     render();
+    if (state.open) window.scrollTo(0, 0);
+    else if (wasOpen && state.tab === 'fjalor') window.scrollTo(0, state.listY || 0);
     const el = target && !state.restore && document.getElementById(target);
     if (el) {
         el.classList.add('focus');
@@ -55,13 +64,12 @@ const boot = (ALL, focus, withDrafts) => {
     prepareEntries(ALL, withDrafts);
     // in the order they were always hooked up
     wireTabsAndPanel();
-    wireTenseSelect();
     wireShare();
     wirePlayer();
     wireSave();
     wirePager();
     wireVerbPicker();
-    wireCardChips();
+    wireMoods();
     wireSearch();
     wireTheme();
 
@@ -69,7 +77,7 @@ const boot = (ALL, focus, withDrafts) => {
         state.only = ENTRIES[focus].id;
         history.replaceState(null, '', '#' + ENTRIES[focus].id);
     }
-    // A refresh comes back to where you were: same #…, same list page, same scroll position.
+    // A refresh comes back to where you were: same #…, same Fjalor group, same list page, same scroll position.
     // (The browser can't restore the scroll by itself: the content is drawn only after entries.json loads.)
     const PLACE = 'shqipollog-place';
     const reloaded = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
@@ -79,25 +87,28 @@ const boot = (ALL, focus, withDrafts) => {
         try { place = reloaded ? JSON.parse(sessionStorage.getItem(PLACE) || 'null') : null; } catch (e) {}
         if (place && place.hash !== location.hash) place = null;
         window.addEventListener('pagehide', () => {
-            const where = { hash: location.hash, y: Math.round(scrollY), page: state.page, list: listKey };
+            const where = { hash: location.hash, y: Math.round(scrollY), page: state.page, list: listKey, group: state.fjalor };
             try { sessionStorage.setItem(PLACE, JSON.stringify(where)); } catch (e) {}
         });
     }
-    // Phone: the sticky bar (search, tabs, filters) is a quarter of the screen. It slides away while
-    // scrolling down and comes back on any scroll up. Never while typing in it.
-    const side = document.querySelector('.side');
-    const narrow = matchMedia('(max-width: 860px)');
+    // Phone: the sticky bar slides away while scrolling down and comes back on any scroll up.
+    const bar = document.querySelector('.bar');
+    const narrow = matchMedia('(max-width: 900px)');
     let lastY = scrollY;
     window.addEventListener('scroll', () => {
         const y = scrollY;
         const dy = y - lastY;
         if (Math.abs(dy) < 6) return;
         lastY = y;
-        const stuck = narrow.matches && side.getBoundingClientRect().top <= 1 && y > side.parentElement.offsetTop;
-        side.classList.toggle('tucked', stuck && dy > 0 && !side.contains(document.activeElement));
+        const past = narrow.matches && y > bar.offsetHeight;
+        bar.classList.toggle('tucked', past && dy > 0);
     }, { passive: true });
 
-    if (place) state.restore = place;
+    if (place) {
+        state.restore = place;
+        // the Fjalor group a word was opened from, for its back link
+        state.fjalor = place.group || 'all';
+    }
     window.addEventListener('hashchange', openHash);
     openHash();
     if (place) {

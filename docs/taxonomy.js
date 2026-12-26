@@ -1,4 +1,4 @@
-// Every tense a verb can have, in order (used by the Koha dropdown and the admin). indefinite: the form shown in the site's dropdown.
+// Every tense a verb can have, in order (used by the verb pages and the admin). indefinite: the form shown on a verb's page.
 const KOHET = [
     { id: 'tashmja', label: 'E tashmja', indefinite: 'e tashme' },
     { id: 'pakryera', label: 'E pakryera', indefinite: 'e pakryer' },

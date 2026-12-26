@@ -11,7 +11,9 @@
     <link rel="stylesheet" href="/fonts.css">
     <script>
         try {
-            const t = localStorage.getItem('shqipollog-theme');
+            // a saved 'black' or 'white' means dark or light
+            const saved = localStorage.getItem('shqipollog-theme');
+            const t = { black: 'dark', white: 'light', dark: 'dark', light: 'light', navy: 'navy' }[saved];
             document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
         } catch (e) {
             document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
@@ -33,7 +35,7 @@
             <option value="gramatike">gramatikë</option>
             <option value="blog">blog</option>
         </select>
-        <button class="btn" id="theme" type="button" title="Tema"></button>
+        <button class="btn" id="theme" type="button">◐</button>
         <button class="btn" id="book" type="button" title="Shkruan docs/libri/: e gjithë përmbajtja si faqe pa JavaScript, një për çdo shkronjë">Rigjenero librin statik</button>
         <button class="btn primary" id="save" type="button" title="Ctrl+S">Ruaj</button>
     </header>

@@ -9,6 +9,7 @@ import { WORD_SHAPE } from './editor-common.js';
 import { sortConjugation } from './tenses.js';
 import { draw, formEl, renderList } from './form-list.js';
 import { buildBook } from './book.js';
+import { wireTheme } from '/js/theme.js';
 
 // ---------- save ----------
 const saveBtn = document.getElementById('save');
@@ -87,16 +88,7 @@ const rebuildBook = async () => {
 bookBtn.addEventListener('click', rebuildBook);
 
 // ---------- theme ----------
-const themeBtn = document.getElementById('theme');
-const themeLabel = () => { themeBtn.textContent = document.documentElement.dataset.theme === 'light' ? '☾' : '☀'; };
-themeLabel();
-themeBtn.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('shqipollog-theme', next); } catch (err) {}
-    themeLabel();
-    preview();
-});
+wireTheme(preview);
 
 // ---------- ↑ ↓ move between boxes ----------
 // In a table: the box above or below in the same column. Elsewhere: the previous or next text box.
@@ -159,9 +151,25 @@ document.querySelectorAll('[data-fold]').forEach((b) => b.addEventListener('clic
 applyPanes();
 
 // ---------- textareas grow with their text ----------
-const grow = (t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+const fullHeight = (t) => {
+    t.style.height = 'auto';
+    return t.scrollHeight + 2;
+};
+// A box is never lower than its grey suggestion needs, so typing over the suggestion or clearing the box moves nothing.
+const suggestionHeight = new WeakMap();
+const grow = (t) => { t.style.height = Math.max(fullHeight(t), suggestionHeight.get(t) || 0) + 'px'; };
+const measureSuggestion = (t) => {
+    if (!t.placeholder || suggestionHeight.has(t)) return;
+    const typed = t.value;
+    if (typed) t.value = '';
+    suggestionHeight.set(t, fullHeight(t));
+    if (typed) t.value = typed;
+};
 document.addEventListener('input', (ev) => { if (ev.target.tagName === 'TEXTAREA') grow(ev.target); });
-new MutationObserver(() => requestAnimationFrame(() => formEl.querySelectorAll('textarea').forEach(grow)))
+new MutationObserver(() => requestAnimationFrame(() => formEl.querySelectorAll('textarea').forEach((t) => {
+    measureSuggestion(t);
+    grow(t);
+})))
     .observe(formEl, { childList: true, subtree: true });
 
 // ---------- start ----------

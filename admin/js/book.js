@@ -8,22 +8,14 @@ import { SHARED } from '/shared.js';
 import { ENTRIES, prepareEntries } from '/js/data.js';
 import { MISS } from '/js/tables.js';
 
-const { asList, norm, COMBOS, comboKey, CASES, PERSON_LABEL, personsOf } = SHARED;
+const { asList, norm, COMBOS, comboKey, CASES, PERSON_LABEL, personsOf, ALPHABET, sortWord } = SHARED;
 
-// The alphabet, two-letter letters first so "sh" is not read as "s". ç and ë get ascii file names.
-const ALPHABET = ['a', 'b', 'c', 'ç', 'd', 'dh', 'e', 'ë', 'f', 'g', 'gj', 'h', 'i', 'j', 'k', 'l', 'll', 'm', 'n', 'nj',
-    'o', 'p', 'q', 'r', 'rr', 's', 'sh', 't', 'th', 'u', 'v', 'x', 'xh', 'y', 'z', 'zh'];
-const BY_LENGTH = [...ALPHABET].sort((a, b) => b.length - a.length);
+// ç and ë get ascii file names.
 const FILE_OF = { 'ç': 'cc', 'ë': 'ee' };
 const pageOf = (letter) => (FILE_OF[letter] || letter) + '.html';
 const OTHER = 'tjera';   // words that start with something else (a number, a quote…)
 
-// a dictionary word as it is alphabetised: without an adjective's article
-const sortWord = (e) => {
-    const first = (e.words || [])[0] || {};
-    return String(e.word || first.word || first.std || '').trim().toLowerCase();
-};
-const letterOf = (word) => BY_LENGTH.find((l) => word.startsWith(l)) || OTHER;
+const letterOf = (word) => SHARED.letterOf(word) || OTHER;
 
 // ---------- text ----------
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
@@ -98,9 +90,8 @@ const verbTenses = (e) => {
             const [tense, mood] = pair.split('|');
             return comboName({ tense, mood });
         });
-        const review = e.words.some((w) => (formsFor(w, c) || {}).review) ? ' (pa rishikuar)' : '';
         const notes = e.words.flatMap((w) => (formsFor(w, c) || {}).footnotes || []);
-        const summary = comboName(c) + (also.length ? `, njësoj si: ${also.join(', ')}` : '') + review;
+        const summary = comboName(c) + (also.length ? `, njësoj si: ${also.join(', ')}` : '');
         const open = i === 0 ? ' open' : '';
         const id = `${e.id}-${slug(TENSE_NAME[c.tense] || c.tense)}-${slug(c.mood)}`;   // shkoj-e-kryer-deftore
         const title = `<summary id="${esc(id)}">${esc(summary)}</summary>`;

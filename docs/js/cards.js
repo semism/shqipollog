@@ -3,21 +3,17 @@
 import { TAXONOMY } from '../taxonomy.js';
 import { SHARED } from '../shared.js';
 import { LABEL } from './labels.js';
-import { asList, CASES, comboKey, COMBOS, day, wordTitle } from './data.js';
-import { esc, fmt, stdLine } from './format.js';
-import { blocks, cell, listHtml, MISS, playSm, verbClips, wrapTable } from './tables.js';
-import { verbTable } from './tense-pages.js';
+import { asList, CASES, comboKey, COMBOS, day, ENTRIES, personsOf, titleOf, wordTitle } from './data.js';
+import { esc, fmt, mentionsOf, slug, stdLine } from './format.js';
+import { blocks, cell, listHtml, MISS, playSm, tenseTable, verbClips, wrapTable } from './tables.js';
 
-// date and place, top right of a card
+// date and place
 const when = (e) => `<span class="meta">${day(e.date)}${e.place ? ', ' + esc(e.place) : ''}</span>`;
-// the line above a post's or grammar card's title: its category tag, then the date and place
-const meta = (label, e, cls) => `<div class="head"><span class="tag ${cls}">${label}</span>${when(e)}</div>`;
-// A quiet "shpërndaj" link at the bottom of a card: the phone's share sheet where there is one, otherwise copy the link.
-export const shareBtn = (hash, title) => {
-    const save = `<button type="button" class="share" data-save="${esc(hash)}">ruaj</button>`;
-    const share = `<button type="button" class="share" data-share="${esc(hash)}" data-title="${esc(title || 'Shqipollog')}">shpërndaj</button>`;
-    return `<p class="share-row">${save}${share}</p>`;
-};
+// The small buttons on a card. ruaj: the card as a picture; shpërndaj: the phone's share sheet where there is
+// one, otherwise copy the link.
+const saveBtn = (name) => `<button type="button" class="share" data-save="${esc(name)}">ruaj</button>`;
+const linkBtn = (hash, title) => `<button type="button" class="share" data-share="${esc(hash)}" data-title="${esc(title || 'Shqipollog')}">shpërndaj</button>`;
+export const shareBtn = (hash, title) => `<p class="share-row">${saveBtn(hash)}${linkBtn(hash, title)}</p>`;
 export const caption = (t) => (t && t.length ? `<div class="caption">${t.map((x) => `<p>${fmt(x)}</p>`).join('')}</div>` : '');
 
 // A verb's forms for one tense + mood (or for the pair it shares its forms with, TAXONOMY.sameForms)
@@ -26,9 +22,8 @@ export const formsFor = (w, asked) => {
     const c = link ? { tense: link.split('|')[0], mood: link.split('|')[1] } : asked;
     return (w.conjugation || []).find((tenseMood) => tenseMood.tense === c.tense && tenseMood.mood === c.mood) || null;
 };
-export const tenseChoice = {};
-// Forms filled in without a speaker's check yet carry review: true (see the README); say so under the table.
-export const reviewNote = (ws, c) => (ws.some((w) => (formsFor(w, c) || {}).review) ? '<p class="miss-key">pa rishikuar</p>' : '');
+// the mood picked on a verb's page, and that verb's id; the mood stays for the next verbs that have it
+export const picked = { mood: null, id: null };
 // Not used for these verbs: true only if it is unused for every one of them (checked per verb, see shared.js).
 const unused = (c, words) => (words.length ? words : [null]).every((w) => SHARED.unusedFor(w, comboKey(c)));
 
@@ -45,42 +40,47 @@ export const ruleLine = (tense, mood) => {
     return SHARED.linkText(tense, mood) || (rule ? 'formimi: ' + SHARED.ruleText(rule) : '');
 };
 
+const INDEFINITE = Object.fromEntries(TAXONOMY.tenses.map((k) => [k.id, k.indefinite || k.label]));
+const MOODS = [...new Set(SHARED.COMBOS.map((c) => c.mood))];
+// one tense of a verb: its name (a link to its Gramatikë page), its table and notes
+const tenseSection = (e, c) => {
+    const grammar = ENTRIES.find((x) => x.type === 'gramatike' && x.tense === c.tense && x.mood === c.mood);
+    const href = grammar ? grammar.id : slug(LABEL[c.tense]);
+    const notes = e.words.flatMap((w) => (formsFor(w, c) || {}).footnotes || []).map((n) => `<p class="note">${fmt(n)}</p>`);
+    const verbs = e.words.map((w) => {
+        const forms = formsFor(w, c) || {};
+        return { word: e.words.length > 1 ? w.word : '', forms, variants: forms.variants, audios: verbClips(w) };
+    });
+    return `<section class="tense" data-word="${esc(wordTitle(e))}" data-mood="${esc(c.mood)}">
+        <div class="tense-head">
+            <h4><a href="#${href}" data-grammar="${esc(c.tense)}">${esc(INDEFINITE[c.tense])}</a></h4>
+            ${saveBtn(slug(`${e.id} ${INDEFINITE[c.tense]} ${c.mood}`))}
+        </div>
+        <div class="tense-body">${tenseTable(verbs, personsOf(c.mood))}${notes.join('')}</div>
+    </section>`;
+};
+// a verb's moods, and every tense of the picked one; tenses without forms are only named
 const verbSection = (e) => {
     const has = (c) => e.words.some((w) => formsFor(w, c));
-    const current = COMBOS.find((c) => comboKey(c) === tenseChoice[e.id]) || COMBOS.find(has) || COMBOS[0];
-    const tenses = [...new Set(COMBOS.map((c) => c.tense))];
-    const INDEFINITE = Object.fromEntries(TAXONOMY.tenses.map((k) => [k.id, k.indefinite]));
-    // "— nuk përdoret" after a tense none of whose moods this verb has or uses
-    const tagOf = (tense) => {
-        const moods = COMBOS.filter((c) => c.tense === tense);
-        return !moods.some(has) && moods.every((c) => unused(c, e.words)) ? ' — nuk përdoret' : '';
-    };
-    const option = (k) => {
-        const selected = k === current.tense ? ' selected' : '';
-        return `<option value="${esc(k)}"${selected}>${esc(INDEFINITE[k] || LABEL[k] || k)}${tagOf(k)}</option>`;
-    };
-    const opts = tenses.map(option).join('');
-    const moods = COMBOS.filter((c) => c.tense === current.tense);
-    const moodChip = (c) => ({
-        label: c.mood, attrs: `data-zgm="${e.id}" data-combo="${esc(comboKey(c))}"`, pressed: c === current, empty: !has(c),
-    });
-    const chips = moods.length > 1 ? chipRow(moods.map(moodChip), { label: 'Mënyra' }) : `<span>${esc(current.mood)}</span>`;
-    const body = has(current)
-        ? verbTable(e.words, current, e.words.length > 1) + reviewNote(e.words, current)
-        : missMsg(current, e.words);
-    const notes = e.words.flatMap((w) => (formsFor(w, current) || {}).footnotes || []);
-    const hasParticiple = e.words.some((w) => asList(w.participle).length);
-    let pjLine = '';
-    if (hasParticiple) {
-        const withPlay = (w) => asList(w.participle).map((p) => fmt(p) + playSm(verbClips(w), p));
-        const participles = e.words.flatMap(withPlay).join(' / ');
-        const review = e.words.some((w) => w.participleReview) ? ' (pa rishikuar)' : '';
-        pjLine = `<p class="std">pjesore: ${participles}${review}</p>`;
-    }
-    const select = `<select data-zg="${e.id}" data-cur="${esc(comboKey(current))}">${opts}</select>`;
-    const notesHtml = notes.map((n) => `<p class="note">${fmt(n)}</p>`).join('');
-    const picker = `<div class="zg"><label class="zg"><span>Koha</span>${select}</label>${chips}</div>`;
-    return `${pjLine}<div class="sect">${picker}${body}${notesHtml}</div>`;
+    const hasMood = (mood) => COMBOS.some((c) => c.mood === mood && has(c));
+    const keep = picked.mood && (picked.id === e.id || hasMood(picked.mood));
+    const current = keep ? picked.mood : MOODS.find(hasMood) || MOODS[0];
+    const chip = (mood) => ({ label: mood, attrs: `data-mood-pick="${esc(mood)}"`, pressed: mood === current, empty: !hasMood(mood) });
+    const tenses = COMBOS.filter((c) => c.mood === current);
+    const without = tenses.filter((c) => !has(c));
+    const named = (label, list) => (list.length
+        ? `<p class="miss-key">${label}: ${list.map((c) => esc(INDEFINITE[c.tense])).join(', ')}</p>`
+        : '');
+    return `${chipRow(MOODS.map(chip), { big: true, label: 'Mënyra' })}
+        <div class="tenses">${tenses.filter(has).map((c) => tenseSection(e, c)).join('')}</div>
+        ${named('Nuk përdoret', without.filter((c) => unused(c, e.words)))}
+        ${named('Ende mungojn', without.filter((c) => !unused(c, e.words)))}`;
+};
+const participles = (e) => {
+    const withPlay = (w) => asList(w.participle).map((p) => fmt(p) + playSm(verbClips(w), p));
+    const all = (e.sub === 'folje' ? e.words || [] : []).flatMap(withPlay).join(' / ');
+    if (!all) return '';
+    return `<p class="std">pjesore: ${all}</p>`;
 };
 
 const nounSection = (e) => {
@@ -90,16 +90,19 @@ const nounSection = (e) => {
     const val = (n, d, k) => (SHARED.nounCell(e, der, n, d, k) || {}).v || MISS;
     const hasAny = cols.some(([n, d]) => CASES.some(([k]) => SHARED.nounCell(e, der, n, d, k)));
     if (!hasAny) return `<div class="sect"><p class="sect-label">Lakimi</p>${missMsg()}</div>`;
-    const subHead = ([, d], i) => `<th class="sub${i === 2 ? ' gs' : ''}">${d === 'shquar' ? 'e shquar' : 'e pashquar'}</th>`;
-    const head = '<thead><tr><th></th><th colspan="2">njëjës</th><th colspan="2" class="gs">shumës</th></tr>'
-        + `<tr><th></th>${cols.map(subHead).join('')}</tr></thead>`;
-    const row = ([k, label]) => {
-        const td = ([n, d], i) => `<td${i === 2 ? ' class="gs"' : ''}>${cell(val(n, d, k), e.audios)}</td>`;
-        const cells = cols.map(td).join('');
-        return `<tr><th class="p" scope="row">${label}</th>${cells}</tr>`;
+    // one table for each number: side by side, or shumës under njëjës on a phone (site.css)
+    const numberTable = ([number, title]) => {
+        const own = cols.filter(([n]) => n === number);
+        const subHead = ([, d]) => `<th class="sub">${d === 'shquar' ? 'e shquar' : 'e pashquar'}</th>`;
+        const head = `<thead><tr><th></th><th colspan="2">${title}</th></tr><tr><th></th>${own.map(subHead).join('')}</tr></thead>`;
+        const row = ([k, label]) => {
+            const cells = own.map(([n, d]) => `<td>${cell(val(n, d, k), e.audios)}</td>`).join('');
+            return `<tr><th class="p" scope="row">${label}</th>${cells}</tr>`;
+        };
+        return `<table class="conj">${head}<tbody>${CASES.map(row).join('')}</tbody></table>`;
     };
-    const tableHtml = `<table class="conj">${head}<tbody>${CASES.map(row).join('')}</tbody></table>`;
-    return `<div class="sect"><p class="sect-label">Lakimi</p>${wrapTable(tableHtml)}</div>`;
+    const tables = [['njejes', 'njëjës'], ['shumes', 'shumës']].map(numberTable).join('');
+    return `<div class="sect"><p class="sect-label">Lakimi</p>${wrapTable(`<div class="numbers">${tables}</div>`)}</div>`;
 };
 
 const adjSection = (e) => {
@@ -130,7 +133,7 @@ const adjSection = (e) => {
 };
 
 // the small line under a headword: "folje", "emër, gjinia femërore", "ndajfolje kohe"…
-const posOf = (e) => {
+export const posOf = (e) => {
     if (e.pos) return e.pos;
     if (e.sub === 'ndajfolje' && e.adverbKinds && e.adverbKinds.length) return 'ndajfolje ' + SHARED.adverbKindsText(e);
     const noun = `emër${e.gender ? ', gjinia ' + e.gender : ''}`;
@@ -141,13 +144,25 @@ const multiStd = (e) => {
     if (!e.words || e.words.length !== 1) return null;
     return e.sub === 'mbiemra' ? SHARED.adjStd(e.words[0]) : e.words[0].std;
 };
+// the standard word, wherever the entry keeps it
+export const stdOf = (e) => e.std || multiStd(e);
+// "std: them", each word a link to its page on fjalorthi.com; an article (i mirë) or a label (geg: nij) stays outside the link
+const stdLinks = (e) => {
+    const link = (before, word) => {
+        const url = 'https://fjalorthi.com/' + encodeURIComponent(word.toLowerCase());
+        return `${esc(before)}<a class="xref" href="${url}" target="_blank" rel="noopener" title="Shih te Fjalorthi">${esc(word)}</a>`;
+    };
+    const words = (stdOf(e) || '').split(/(\s*[/,]\s*)/);
+    const all = words.map((t, i) => (i % 2 ? esc(t) : t.replace(/^([^:]*:\s*|i\s+)?(.+)$/, (match, before = '', word) => link(before, word)))).join('');
+    return all && `<p class="std">std: ${all}</p>`;
+};
 
 // ▶ for each recording: the entry's own (emra, ndajfolje) or each word's (folje, mbiemra)
 const playBtn = (x) => {
     const label = `Dëgjo${x.word ? ': ' + esc(x.word) : ''}`;
     return `<button type="button" class="play" data-audio="${esc(x.audio)}" aria-label="${label}" title="${label}">▶</button>`;
 };
-const playBtns = (e) => [e, ...(e.words || [])].filter((x) => x.audio).map(playBtn).join('');
+export const playBtns = (e, most = Infinity) => [e, ...(e.words || [])].filter((x) => x.audio).slice(0, most).map(playBtn).join('');
 const paragraphs = (list) => list.map((t) => `<p>${fmt(t)}</p>`).join('');
 const variantsSection = (e) => {
     const note = e.variantsNote ? ` <span class="sect-note">${fmt(e.variantsNote)}</span>` : '';
@@ -167,12 +182,23 @@ const headword = (e) => {
     const def = defOf(e) ? `<span class="def">${fmt(defOf(e))}</span>` : '';
     return `<h3><a href="#${e.id}">${fmt(wordTitle(e))}</a>${def}${playBtns(e)}</h3>`;
 };
+const mentions = (e) => {
+    const links = mentionsOf(e).map((x) => `<a class="xref" href="#${x.id}">${fmt(titleOf(x))}</a>`);
+    return links.length ? `<p class="std">përmendet te: ${links.join(', ')}</p>` : '';
+};
 export const wordCard = (e) => `
-    <article class="entry" id="${e.id}">
-        <div class="title-row">${headword(e)}${when(e)}</div>
-        ${posOf(e) ? `<p class="pos">${fmt(posOf(e))}</p>` : ''}
-        ${stdLine(e.std || multiStd(e))}
-        ${e.pronunciation ? `<p class="std">shqiptime kryesore: ${fmt(e.pronunciation)}</p>` : ''}
+    <article class="entry word-page" id="${e.id}">
+        <div class="title-row">
+            ${headword(e)}
+            ${when(e)}
+            <p class="share-row">${e.sub === 'folje' ? '' : saveBtn(e.id)}${linkBtn(e.id, wordTitle(e))}</p>
+        </div>
+        <div class="facts">
+            ${posOf(e) ? `<p class="pos">${fmt(posOf(e))}</p>` : ''}
+            ${stdLinks(e)}
+            ${participles(e)}
+            ${e.pronunciation ? `<p class="std">shqiptime kryesore: ${fmt(e.pronunciation)}</p>` : ''}
+        </div>
         ${e.meaning ? `<div class="forms">${paragraphs(e.meaning)}</div>` : ''}
         ${e.variants ? variantsSection(e) : ''}
         ${formsSection(e)}
@@ -180,27 +206,26 @@ export const wordCard = (e) => `
         ${e.etymology ? etymologySection(e) : ''}
         ${(e.footnotes || []).map((n) => `<p class="note">${fmt(n)}</p>`).join('')}
         ${caption(e.text)}
-        ${shareBtn(e.id, wordTitle(e))}
+        ${mentions(e)}
     </article>`;
 
 const gramTitle = (e) => `<h3><a href="#${e.id}">${fmt(LABEL[e.item])}</a>${e.v ? `<span class="def">${fmt(e.v)}</span>` : ''}</h3>`;
+export const gramShare = (e) => shareBtn(e.id, `${LABEL[e.item]}${e.v ? ', ' + e.v : ''}`);
 export const gramCard = (e, withTitle) => `
     <article class="entry" id="${e.id}">
-        ${withTitle ? gramTitle(e) : ''}
+        ${withTitle ? `<div class="title-row">${gramTitle(e)}${gramShare(e)}</div>` : ''}
         ${stdLine(e.std)}
         ${blocks(e.forms)}
         ${caption(e.text)}
-        ${shareBtn(e.id, `${LABEL[e.item]}${e.v ? ', ' + e.v : ''}`)}
     </article>`;
 
 const videoClip = (e) => `<video class="clip" controls preload="none" playsinline poster="${e.video}.jpg" src="${e.video}.mp4"></video>`;
 export const blogPost = (e) => `
     <article class="post" id="${e.id}">
-        ${meta(LABEL[e.cat], e, e.cat)}
+        <div class="head"><span class="tag ${e.cat}">${LABEL[e.cat]}</span>${when(e)}${shareBtn(e.id, e.title)}</div>
         <h2><a href="#${e.id}">${fmt(e.title)}</a></h2>
         ${e.sub ? `<p class="sub">${fmt(e.sub)}</p>` : ''}
         ${stdLine(e.std)}
         ${e.video ? videoClip(e) : ''}
         ${blocks(e.body, 'body')}
-        ${shareBtn(e.id, e.title)}
     </article>`;

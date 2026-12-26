@@ -125,6 +125,18 @@ export const SHARED = (() => {
     const adverbKindLabel = (id) => (TAXONOMY.adverbKinds.find((x) => x.id === id) || { label: id }).label;
     const adverbKindsText = (e) => (e.adverbKinds || []).map(adverbKindLabel).join(', ');
 
+    // The alphabet. Two-letter letters are tried first, so "sh" is not read as "s".
+    const ALPHABET = ['a', 'b', 'c', 'ç', 'd', 'dh', 'e', 'ë', 'f', 'g', 'gj', 'h', 'i', 'j', 'k', 'l', 'll', 'm', 'n', 'nj',
+        'o', 'p', 'q', 'r', 'rr', 's', 'sh', 't', 'th', 'u', 'v', 'x', 'xh', 'y', 'z', 'zh'];
+    const BY_LENGTH = [...ALPHABET].sort((a, b) => b.length - a.length);
+    // the letter a word starts with; undefined for a number, a quote…
+    const letterOf = (word) => BY_LENGTH.find((l) => word.startsWith(l));
+    // a dictionary word as it is alphabetised: without an adjective's article
+    const sortWord = (e) => {
+        const first = (e.words || [])[0] || {};
+        return String(e.word || first.word || first.std || '').trim().toLowerCase();
+    };
+
     // Noun cases worked out from three typed forms: the word, the definite singular (njëjës e shquar emërore, or e.def)
     // and the plural (shumës e pashquar emërore). Nothing derived is stored: a typed box always wins, an empty one shows this.
     // A box with several forms (one per line) is derived line by line.
@@ -214,5 +226,6 @@ export const SHARED = (() => {
         headForm, clipsOf, clipChain,
         ADJ_ARTICLES, adjForm, adjHead, adjStd, adverbKindsText,
         NOUN_COLS, nounDerived, nounCell,
+        ALPHABET, letterOf, sortWord,
     };
 })();

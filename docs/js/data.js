@@ -15,17 +15,19 @@ export let helperWord = null;   // the helper verb (kom), whose recordings fill 
 
 export const { asList, day, PERSON_KEYS, PERSON_LABEL, personsOf, CASES, comboKey, COMBOS } = SHARED;
 
+// what an entry says, for the search: not its ids, dates and file names
+const NOT_TEXT = ['id', 'type', 'sub', 'cat', 'item', 'date', 'tense', 'mood', 'gender', 'adverbKinds', 'audio', 'audios', 'video'];
 const texts = (x) => {
     if (!x) return [];
     if (typeof x === 'string') return [x];
     if (Array.isArray(x)) return x.flatMap(texts);
-    return Object.values(x).flatMap(texts);
+    return Object.entries(x).flatMap(([k, v]) => (NOT_TEXT.includes(k) ? [] : texts(v)));
 };
 export const wordTitle = (e) => {
     if (e.word) return e.word;
     return (e.words || []).map((w) => (e.sub === 'mbiemra' ? SHARED.adjHead(w) : w.word)).join(', ');
 };
-const titleOf = (e) => {
+export const titleOf = (e) => {
     if (e.type === 'gramatike') return LABEL[e.item];
     return e.type === 'fjale' ? wordTitle(e) : e.title;
 };
@@ -36,6 +38,21 @@ const idSource = (e) => {
     if (e.type === 'gramatike') return `${LABEL[e.item]} ${e.v || ''}`;
     return e.type === 'fjale' ? wordTitle(e) : e.title;
 };
+
+// a text as plain lowercase words
+export const wordsOf = (t) => norm(t).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+// the words around a noun's forms: (ni) mac, i/e macës, pi macës
+const PARTICLES = ['ni', 'i', 'e', 'pi'];
+// What a search looks through. names: the word and its std, matched anywhere in them; haystack: everything else the entry
+// says, matched from the start of a word; kinds: folje, femërore…, matched only when typed in full.
+const prepareSearch = (e) => {
+    const names = [titleOf(e), e.std, ...(e.words || []).flatMap((w) => [w.word, w.std])];
+    const nounForms = e.sub === 'emra' ? texts(SHARED.nounDerived(e)).flatMap(wordsOf).filter((w) => !PARTICLES.includes(w)) : [];
+    e.names = ' ' + wordsOf(names.filter(Boolean).join(' ')).join(' ');
+    e.haystack = ' ' + [...wordsOf(texts(e).join(' ')), ...nounForms].join(' ');
+    e.kinds = wordsOf([LABEL[e.sub], LABEL[e.cat], e.gender].filter(Boolean).join(' '));
+};
+export const matches = (e, words) => words.every((w) => e.names.includes(w) || e.haystack.includes(' ' + w) || e.kinds.includes(w));
 
 export const prepareEntries = (ALL, withDrafts) => {
     // Drafts stay off the site, but hidden verbs can still be shown as a tense's examples.
@@ -60,8 +77,7 @@ export const prepareEntries = (ALL, withDrafts) => {
         used.add(id);
         e.id = id;
         e.key = titleOf(e).toLowerCase().replace(/[“”"’']/g, '');
-        const searchable = [titleOf(e), e, LABEL[e.sub], LABEL[e.cat], e.sub === 'emra' ? SHARED.nounDerived(e) : null];
-        e.haystack = norm(texts(searchable).join(' '));
+        prepareSearch(e);
     });
     byId = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
     ENTRIES.forEach((e) => { if (e.type === 'gramatike') e.forms = gramForms(e); });

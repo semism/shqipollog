@@ -14,6 +14,7 @@ const KEY_LABEL = {
     footnotes: 'shënime', text: 'koment', adverbKinds: 'lloji', sub: 'lloji i fjalës', gender: 'gjinia',
     date: 'data', place: 'vendi', id: 'id', title: 'titulli', body: 'teksti', intro: 'hyrja', cat: 'kategoria',
     tense: 'koha', pronoun: 'përemri', participle: 'pjesorja', head: 'nëntitulli', video: 'video', declension: 'lakimi',
+    conjugation: 'zgjedhimi', mood: 'mënyra', case: 'rasa', label: 'etiketa',
 };
 export const labelFor = (label) => KEY_LABEL[label] || label;
 export const row = (label, input) => el('div', { class: 'row' }, el('label', {}, labelFor(label)), input);
@@ -218,8 +219,7 @@ export const nounGrid = (e) => {
             c.mics.redraw();
         });
     };
-    const sep = (i) => (i === 2 ? 'gs' : null);   // a line between njëjës and shumës
-    const caseCell = (k) => ([n, d], i) => {
+    const caseCell = (k) => ([n, d]) => {
         const mics = formMics(e, () => [get(n, d, k) || auto(n, d, k)]);
         const typed = (ev) => {
             put(n, d, k, ev.target.value);
@@ -227,14 +227,16 @@ export const nounGrid = (e) => {
         };
         const ta = el('textarea', { rows: 1, value: get(n, d, k), placeholder: auto(n, d, k), oninput: typed });
         cells.push({ n, d, k, ta, mics });
-        return el('td', { class: sep(i) }, el('div', { class: 'fcell' }, ta, mics));
+        return el('td', {}, el('div', { class: 'fcell' }, ta, mics));
     };
-    const caseRow = ([k, label]) => el('tr', {}, el('th', {}, label, el('small', {}, CASE_QUESTIONS[k])), cols.map(caseCell(k)));
-    const definiteness = ([, d], i) => el('th', { class: sep(i) }, d === 'shquar' ? 'e shquar' : 'e pashquar');
-    const head = el('thead', {},
-        el('tr', {}, el('th'), el('th', { colspan: 2 }, 'njëjës'), el('th', { colspan: 2, class: 'gs' }, 'shumës')),
-        el('tr', {}, el('th'), cols.map(definiteness)));
-    const box = el('div', { class: 'scroll' }, el('table', { class: 'grid' }, head, el('tbody', {}, CASES.map(caseRow))));
+    // njëjës above shumës, so every box is wide enough for its form on one line
+    const numberRows = ([number, label]) => {
+        const own = cols.filter(([n]) => n === number);
+        const definiteness = ([, d]) => el('th', {}, d === 'shquar' ? 'e shquar' : 'e pashquar');
+        const caseRow = ([k, name]) => el('tr', {}, el('th', {}, name, el('small', {}, CASE_QUESTIONS[k])), own.map(caseCell(k)));
+        return el('tbody', {}, el('tr', {}, el('th', { class: 'number' }, label), own.map(definiteness)), CASES.map(caseRow));
+    };
+    const box = el('div', { class: 'scroll' }, el('table', { class: 'grid' }, [['njejes', 'njëjës'], ['shumes', 'shumës']].map(numberRows)));
     box.refresh = refresh;
     return box;
 };

@@ -26,7 +26,7 @@
         "date": "2026-11-27",
         "word": "partall",
         "gender": "mashkullore",
-        "std": "leckë / partall",
+        "std": "leckë / partalle",
         "meaning": ["Send i vjetër, pa vler. Shpesh, rak i vjetër i shndërraum xhi t'përdoret për pastrim."],
         "declension": {"njejes": {"shquar": {"emerore": "partalli"}}, "shumes": {"pashquar": {"emerore": "partalla"}}},
         "etymology": ["Kape partallin merri çato pluna!"]
@@ -43,14 +43,16 @@
         "date": "2026-11-27",
         "word": "majr",
         "adverbKinds": ["menyre"],
-        "std": "mirë"
+        "std": "mirë",
+        "audio": "audio/majr-1a2afb544dc.mp3"
     },
     {
         "type": "fjale",
         "sub": "emra",
         "date": "2026-11-27",
         "word": "netëll",
-        "gender": "mashkullore",
+        "gender": "femërore",
+        "std": "netull",
         "declension": {"njejes": {"shquar": {"emerore": "netlla"}}, "shumes": {"pashquar": {"emerore": "netlla"}}},
         "examples": ["Niher dë fshoj me netëll, mapa di bi me [[partall]]."]
     },
@@ -3366,6 +3368,7 @@
         "words": [
             {
                 "word": "ha",
+                "std": "ha",
                 "participle": "hongër",
                 "conjugation": [
                     {
@@ -4147,6 +4150,7 @@
         "words": [
             {
                 "word": "marr",
+                "std": "marr",
                 "participle": "marr",
                 "conjugation": [
                     {
@@ -4979,7 +4983,7 @@
         "date": "2025-09-10",
         "word": "shtaj",
         "adverbKinds": ["kohe"],
-        "std": "tash",
+        "std": "tani",
         "meaning": [
             "Ndajfolje kohe xhi e kallxon veprim xhi ndodhën n’momentin e t’folmes",
             "Rrall shajfet ene n’form mbiemri: i shtajshëm/e shtajshme"
@@ -5798,8 +5802,231 @@
         "type": "fjale",
         "sub": "folje",
         "date": "2026-12-04",
-        "draft": true,
-        "words": [{"word": "harroj", "participle": "harau", "participleReview": true}]
+        "words": [
+            {
+                "word": "harroj",
+                "std": "harroj",
+                "audio": "audio/harroj-1a2af9457f6.mp3",
+                "audios": {"harrau": "audio/harrau-1a2af94fe1a.mp3"},
+                "participle": "harrau",
+                "participleReview": true,
+                "conjugation": [
+                    {
+                        "tense": "tashmja",
+                        "mood": "dëftore",
+                        "un": "harroj",
+                        "taj": "harrojsh",
+                        "aj": "harron",
+                        "ne": "harrojm",
+                        "ju": "harroni",
+                        "ato": "harrojn",
+                        "variants": [{"taj": "harron", "ne": "harrojna", "ju": "harrojni"}]
+                    },
+                    {
+                        "tense": "tashmja",
+                        "mood": "habitore",
+                        "un": "harrojkam",
+                        "taj": "harrojke",
+                        "aj": "harrojka",
+                        "ne": "harrojkim",
+                        "ju": "harrojki",
+                        "ato": "harrojkan"
+                    },
+                    {"tense": "tashmja", "mood": "urdhërore", "taj": "harro", "ju": "harroni"},
+                    {
+                        "tense": "tashmja",
+                        "mood": "lidhore",
+                        "un": "t’harroj",
+                        "taj": "t’harrojsh",
+                        "aj": "t’harroje",
+                        "ne": "t’harrojm",
+                        "ju": "t’harroni",
+                        "ato": "t’harrojn",
+                        "variants": [{"taj": "t’harron", "ne": "t’harrojna", "ju": "t’harrojni"}]
+                    },
+                    {
+                        "tense": "tashmja",
+                        "mood": "kushtore",
+                        "un": "dë harrojsha",
+                        "taj": "dë harrojshe",
+                        "aj": "dë harronte",
+                        "ne": "dë harrojshim",
+                        "ju": "dë harrojshi",
+                        "ato": "dë harrojshin"
+                    },
+                    {
+                        "tense": "tashmja",
+                        "mood": "dëshirore",
+                        "un": "harrofsha",
+                        "taj": "harrofshe",
+                        "aj": "harroft",
+                        "ne": "harrofshim",
+                        "ju": "harrofshi",
+                        "ato": "harrofshin"
+                    },
+                    {
+                        "tense": "pakryera",
+                        "mood": "dëftore",
+                        "un": "harrojsha",
+                        "taj": "harrojshe",
+                        "aj": "harronte",
+                        "ne": "harrojshim",
+                        "ju": "harrojshi",
+                        "ato": "harrojshin"
+                    },
+                    {
+                        "tense": "pakryera",
+                        "mood": "lidhore",
+                        "un": "t’harrojsha",
+                        "taj": "t’harrojshe",
+                        "aj": "t’harronte",
+                        "ne": "t’harrojshim",
+                        "ju": "t’harrojshi",
+                        "ato": "t’harrojshin"
+                    },
+                    {
+                        "tense": "kryera-thjeshte",
+                        "mood": "dëftore",
+                        "un": "harrova",
+                        "taj": "harrove",
+                        "aj": "harroj",
+                        "ne": "harraum",
+                        "ju": "harraut",
+                        "ato": "harraun",
+                        "variants": [{"ne": "harrovëm", "ju": "harrovët", "ato": "harrovën"}]
+                    },
+                    {
+                        "tense": "kryera-perbere",
+                        "mood": "dëftore",
+                        "un": "kom harrau",
+                        "taj": "ke harrau",
+                        "aj": "ka harrau",
+                        "ne": "kina harrau",
+                        "ju": "kini harrau",
+                        "ato": "kan harrau",
+                        "variants": [{"ne": "kimi harrau", "ato": "kajn harrau"}, {"ato": "kën harrau"}]
+                    },
+                    {
+                        "tense": "kryera-perbere",
+                        "mood": "habitore",
+                        "un": "paskam harrau",
+                        "taj": "paske harrau",
+                        "aj": "paska harrau",
+                        "ne": "paskim harrau",
+                        "ju": "paski harrau",
+                        "ato": "paskan harrau",
+                        "variants": [
+                            {
+                                "un": "paham harrau",
+                                "taj": "pahe harrau",
+                                "aj": "paha harrau",
+                                "ne": "pahim harrau",
+                                "ju": "pahi harrau",
+                                "ato": "pahan harrau"
+                            },
+                            {"ato": "paskën harrau"},
+                            {"ato": "pahën harrau"}
+                        ]
+                    },
+                    {
+                        "tense": "kryera-perbere",
+                        "mood": "lidhore",
+                        "un": "t’kem harrau",
+                        "taj": "t’kesh harrau",
+                        "aj": "t’ket harrau",
+                        "ne": "t’kina harrau",
+                        "ju": "t’kini harrau",
+                        "ato": "t’ken harrau",
+                        "variants": [{"ne": "t’kimi harrau"}]
+                    },
+                    {
+                        "tense": "kryera-perbere",
+                        "mood": "kushtore",
+                        "un": "dë kisha harrau",
+                        "taj": "dë kishe harrau",
+                        "aj": "dë kish harrau",
+                        "ne": "dë kishim harrau",
+                        "ju": "dë kishi harrau",
+                        "ato": "dë kishin harrau",
+                        "variants": [{"aj": "dë kishte harrau", "ne": "dë kishna harrau", "ju": "dë kishit harrau"}]
+                    },
+                    {
+                        "tense": "mese-kryera",
+                        "mood": "dëftore",
+                        "un": "kisha harrau",
+                        "taj": "kishe harrau",
+                        "aj": "kish harrau",
+                        "ne": "kishim harrau",
+                        "ju": "kishi harrau",
+                        "ato": "kishin harrau",
+                        "variants": [{"aj": "kishte harrau", "ne": "kishna harrau", "ju": "kishit harrau"}]
+                    },
+                    {
+                        "tense": "mese-kryera",
+                        "mood": "habitore",
+                        "un": "pasksha harrau",
+                        "taj": "paskshe harrau",
+                        "aj": "paskësh harrau",
+                        "ne": "paskshim harrau",
+                        "ju": "paskshi harrau",
+                        "ato": "paskshin harrau",
+                        "variants": [
+                            {
+                                "un": "paskisha harrau",
+                                "taj": "paskishe harrau",
+                                "aj": "paskish harrau",
+                                "ne": "paskishim harrau",
+                                "ju": "paskishi harrau",
+                                "ato": "paskishin harrau"
+                            }
+                        ]
+                    },
+                    {
+                        "tense": "mese-kryera",
+                        "mood": "lidhore",
+                        "un": "t’kisha harrau",
+                        "taj": "t’kishe harrau",
+                        "aj": "t’kish harrau",
+                        "ne": "t’kishim harrau",
+                        "ju": "t’kishi harrau",
+                        "ato": "t’kishin harrau",
+                        "variants": [{"aj": "t’kishte harrau", "ne": "t’kishna harrau", "ju": "t’kishit harrau"}]
+                    },
+                    {
+                        "tense": "kryera-tejshkuar",
+                        "mood": "dëftore",
+                        "un": "pata harrau",
+                        "taj": "pate harrau",
+                        "aj": "pat harrau",
+                        "ne": "patëm harrau",
+                        "ju": "patët harrau",
+                        "ato": "patën harrau"
+                    },
+                    {
+                        "tense": "ardhmja",
+                        "mood": "dëftore",
+                        "un": "dë harroj",
+                        "taj": "dë harrojsh",
+                        "aj": "dë harroje",
+                        "ne": "dë harrojm",
+                        "ju": "dë harroni",
+                        "ato": "dë harrojn",
+                        "variants": [{"taj": "dë harron", "ne": "dë harrojna", "ju": "dë harrojni"}]
+                    },
+                    {
+                        "tense": "ardhmja-perparme",
+                        "mood": "dëftore",
+                        "un": "dë kem harrau",
+                        "taj": "dë kesh harrau",
+                        "aj": "dë ket harrau",
+                        "ne": "dë kina harrau",
+                        "ju": "dë kini harrau",
+                        "ato": "dë ken harrau",
+                        "variants": [{"ne": "dë kimi harrau"}]
+                    }
+                ]
+            }
+        ]
     },
     {
         "type": "fjale",
@@ -5834,7 +6061,7 @@
         "sub": "folje",
         "date": "2026-12-04",
         "draft": true,
-        "words": [{"word": "paguj", "participle": "pagu", "participleReview": true, "std": "paguaj"}]
+        "words": [{"word": "paguj", "std": "paguaj", "participle": "pagu", "participleReview": true}]
     },
     {"type": "fjale", "sub": "ndajfolje", "date": "2026-12-04", "draft": true, "word": "deniher", "std": "ndonjëherë"},
     {"type": "fjale", "sub": "ndajfolje", "date": "2026-12-04", "draft": true, "word": "nzort"}
